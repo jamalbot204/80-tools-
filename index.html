@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>JJ CHAT</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Setup -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans Arabic"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            background: 'var(--aurora-bg)',
+            surface: {
+              DEFAULT: 'var(--aurora-surface)',
+              hover: 'var(--aurora-surface-hover)',
+              active: 'var(--aurora-surface-active)',
+            },
+            border: 'var(--aurora-border)',
+            primary: {
+              DEFAULT: 'var(--aurora-accent-primary)',
+              hover: 'var(--aurora-accent-hover)',
+              glow: 'var(--aurora-accent-glow)',
+            },
+            secondary: 'var(--aurora-accent-secondary)',
+            danger: 'var(--aurora-accent-danger)',
+            text: {
+              primary: 'var(--aurora-text-primary)',
+              secondary: 'var(--aurora-text-secondary)',
+              onAccent: 'var(--aurora-text-on-accent)',
+              onSurface: 'var(--aurora-text-on-surface)',
+            },
+            'input-bg': 'var(--aurora-input-bg)',
+            'msg-user': 'var(--aurora-msg-user-bg)',
+            'msg-ai': 'var(--aurora-msg-ai-bg)',
+          },
+          borderRadius: {
+            'input': 'var(--aurora-input-radius)',
+          },
+          boxShadow: {
+            'aurora-sm': '0 2px 8px -1px rgba(0, 0, 0, 0.1), 0 1px 3px -1px rgba(0, 0, 0, 0.06)',
+            'aurora-md': '0 4px 12px -2px rgba(0, 0, 0, 0.12), 0 2px 6px -2px rgba(0, 0, 0, 0.08)',
+            'aurora-lg': '0 12px 24px -4px rgba(0, 0, 0, 0.2), 0 8px 16px -4px rgba(0, 0, 0, 0.1)',
+            'primary-glow': '0 0 15px -3px var(--aurora-accent-glow)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style type="text/tailwindcss">
+    @layer base {
+      :root {
+        --aurora-transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+        --ease-apple: cubic-bezier(0.25, 1, 0.5, 1);
+      }
+
+      body.theme-dark {
+        --aurora-bg: #010103;
+        --aurora-surface: rgba(18, 18, 28, 0.85);
+        --aurora-surface-hover: rgba(30, 30, 45, 0.7);
+        --aurora-surface-active: rgba(40, 40, 60, 0.8);
+        --aurora-border: rgba(255, 255, 255, 0.06);
+        --aurora-text-primary: #E9E9EB;
+        --aurora-text-secondary: #A3A3A8;
+        --aurora-accent-primary: #5a62f5;
+        --aurora-accent-hover: #787FF6;
+        --aurora-accent-glow: rgba(90, 98, 245, 0.4);
+        --aurora-input-bg: rgba(10, 10, 15, 0.95);
+        --aurora-input-radius: 1rem;
+        --aurora-msg-user-bg: #5a62f5;
+        --aurora-msg-ai-bg: rgba(18, 18, 28, 0.85);
+        --aurora-code-bg: #0d0d0d;
+        --aurora-markdown-blue: #60a5fa;
+      }
+
+      body.theme-light {
+        --aurora-bg: #212121;
+        --aurora-surface: rgba(45, 45, 45, 0.95);
+        --aurora-surface-hover: #383838;
+        --aurora-surface-active: #454545;
+        --aurora-border: #484848;
+        --aurora-text-primary: #ECECEC;
+        --aurora-text-secondary: #B4B4B4;
+        --aurora-accent-primary: #383838;
+        --aurora-accent-hover: #484848;
+        --aurora-accent-glow: rgba(255, 255, 255, 0.1);
+        --aurora-input-bg: rgba(47, 47, 47, 0.95);
+        --aurora-input-radius: 1.5rem;
+        --aurora-msg-user-bg: transparent;
+        --aurora-msg-ai-bg: #2F2F2F; 
+        --aurora-code-bg: #111111;
+        --aurora-markdown-blue: #93c5fd;
+      }
+
+      html, body {
+        height: 100%;
+        width: 100%;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+        position: fixed;
+      }
+
+      body {
+        transition: background-color 0.3s ease, color 0.3s ease;
+        text-rendering: optimizeSpeed;
+        -webkit-font-smoothing: antialiased;
+        background-color: var(--aurora-bg);
+        color: var(--aurora-text-primary);
+      }
+    }
+
+    @layer components {
+      .aurora-panel {
+        @apply bg-surface border border-border backdrop-blur-xl;
+      }
+      .aurora-input {
+        @apply bg-input-bg border border-border text-text-primary rounded-input focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-text-secondary/50;
+      }
+    }
+
+    @keyframes aurora-background-pan {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    body.theme-dark {
+      background-image:
+        radial-gradient(ellipse at top, rgba(90, 98, 245, 0.08), transparent 50%),
+        radial-gradient(ellipse at bottom, rgba(156, 51, 245, 0.06), transparent 60%);
+      background-repeat: no-repeat;
+      background-size: 200% 200%;
+      animation: aurora-background-pan 20s ease-in-out infinite;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { 
+      background: rgba(128, 128, 128, 0.2); 
+      border-radius: 3px; 
+      transition: background 0.2s;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(128, 128, 128, 0.4); }
+
+    .markdown-content strong { @apply font-semibold text-blue-400; }
+    .markdown-content em { @apply italic text-green-400; }
+    .markdown-content a { @apply text-blue-500 underline decoration-dotted hover:text-blue-400 transition-colors; }
+    .quoted-text { @apply text-amber-400 font-medium italic; }
+    
+    @keyframes modalZoom { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+    .animate-modal-open { animation: modalZoom 0.3s var(--ease-apple) forwards; }
+
+    @keyframes slideUpFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-message-enter { animation: slideUpFade 0.3s var(--ease-apple) forwards; }
+
+    button:active { transform: scale(0.97); transition: transform 0.1s ease-out; }
+  </style>
+  
+  <script type="importmap">
+  {
+    "imports": {
+      "vite": "https://esm.sh/vite@^7.3.0",
+      "tone": "https://esm.sh/tone@^15.1.22",
+      "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+      "jszip": "https://esm.sh/jszip@^3.10.1",
+      "react-dom": "https://esm.sh/react-dom@^19.2.3",
+      "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+      "react/": "https://esm.sh/react@^19.2.3/",
+      "react": "https://esm.sh/react@^19.2.3",
+      "zustand/": "https://esm.sh/zustand@^5.0.9/",
+      "zustand": "https://esm.sh/zustand@^5.0.9",
+      "react-markdown": "https://esm.sh/react-markdown@^10.1.0",
+      "mermaid": "https://esm.sh/mermaid@^11.12.2",
+      "url": "https://esm.sh/url@^0.11.4",
+      "react-syntax-highlighter/": "https://esm.sh/react-syntax-highlighter@^16.1.0/",
+      "react-syntax-highlighter": "https://esm.sh/react-syntax-highlighter@^16.1.0",
+      "vite-plugin-pwa": "https://esm.sh/vite-plugin-pwa@^1.2.0",
+      "rehype-raw": "https://esm.sh/rehype-raw@^7.0.0",
+      "remark-gfm": "https://esm.sh/remark-gfm@^4.0.1",
+      "marked": "https://esm.sh/marked@^17.0.1",
+      "mark.js/": "https://esm.sh/mark.js@^8.11.1/",
+      "mark.js": "https://esm.sh/mark.js@^8.11.1",
+      "react-zoom-pan-pinch": "https://esm.sh/react-zoom-pan-pinch@^3.7.0",
+      "@tanstack/react-virtual": "https://esm.sh/@tanstack/react-virtual@^3.13.16"
+    }
+  }
+  </script>
+</head>
+<body class="bg-background overflow-hidden">
+  <div id="root"></div>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: false });
+    window.mermaid = mermaid;
+  </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
