@@ -77,11 +77,11 @@ const CharacterBar: React.FC<CharacterBarProps> = memo(({ isReorderingActive, on
     return (
         <div 
             ref={containerRef} 
-            className="p-3 border-b border-border bg-surface-hover/50" 
+            className="p-3 border-b border-white/10 bg-black/10" 
             onDragOver={handleDragOver} 
             onDrop={handleDrop}
         >
-            <p className="text-[10px] uppercase font-bold text-text-secondary mb-2 tracking-wider">
+            <p className="text-[10px] uppercase font-bold text-gray-500 mb-2 tracking-wider">
                 {isReorderingActive ? t.dragToReorder : (isInfoInputModeActive ? t.selectCharToSpeak : t.selectCharToSpeak)}
             </p>
             <div className="flex flex-wrap gap-2">
@@ -94,7 +94,7 @@ const CharacterBar: React.FC<CharacterBarProps> = memo(({ isReorderingActive, on
                         draggable={isReorderingActive} 
                         onDragStart={(e) => handleDragStart(e, char)} 
                         onDragEnd={handleDragEnd} 
-                        className={`px-3 py-1.5 text-xs font-medium bg-secondary text-white rounded-lg disabled:opacity-50 transition-all duration-200 ease-out hover:scale-105 hover:shadow-[0_0_10px_2px_rgba(156,51,245,0.4)] ${isReorderingActive ? 'cursor-grab hover:ring-2 hover:ring-purple-400' : 'disabled:cursor-not-allowed'} ${draggedCharRef.current?.id === char.id ? 'opacity-50 ring-2 ring-blue-500' : ''}`}
+                        className={`px-3 py-1.5 text-xs font-medium bg-[var(--aurora-accent-secondary)] text-white rounded-lg disabled:opacity-50 transition-all duration-200 ease-out hover:scale-105 hover:shadow-[0_0_10px_2px_rgba(156,51,245,0.4)] ${isReorderingActive ? 'cursor-grab hover:ring-2 hover:ring-purple-400' : 'disabled:cursor-not-allowed'} ${draggedCharRef.current?.id === char.id ? 'opacity-50 ring-2 ring-blue-500' : ''}`}
                     >
                         {char.name}
                     </button>

@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useRef, memo, useCallback } from 'react';
 import { SaveDiskIcon, CheckIcon } from './Icons.tsx';
 import { useToastStore } from '../../store/useToastStore.ts';
@@ -44,7 +43,7 @@ const ManualSaveButton: React.FC<ManualSaveButtonProps> = memo(({ onManualSave, 
   }, [isSaving, disabled, onManualSave, showToast]);
 
   const IconToDisplay = showSuccess ? CheckIcon : SaveDiskIcon;
-  const defaultClasses = "p-1.5 rounded-md transition-all focus:outline-none focus:ring-2 ring-primary";
+  const defaultClasses = "p-1.5 rounded-md transition-all focus:outline-none focus:ring-2 ring-[var(--aurora-accent-primary)]";
   const iconColor = showSuccess ? 'text-green-400' : (isSaving ? 'text-blue-400 animate-pulse' : 'text-current');
   const buttonTitle = showSuccess ? t.saved : (isSaving ? t.saving : t.saveAppState);
 

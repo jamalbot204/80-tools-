@@ -1,4 +1,3 @@
-
 import React, { memo, useEffect, useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useAudioStore } from '../../store/useAudioStore.ts';
@@ -90,21 +89,21 @@ const AudioTuner: React.FC<AudioTunerProps> = memo(({ triggerRef, onClose }) => 
   }, [onClose, triggerRef]);
 
   return createPortal(
-    <div ref={panelRef} style={style} className="w-64 bg-surface border border-border rounded-lg p-4 shadow-xl z-50 animate-fade-in text-left">
-      <div className="flex justify-between items-center mb-4 pb-2 border-b border-border">
-        <h3 className="text-xs font-bold text-text-primary uppercase tracking-wider flex items-center">
+    <div ref={panelRef} style={style} className="w-64 bg-black/90 backdrop-blur-md border border-[var(--aurora-border)] rounded-lg p-4 shadow-xl z-50 animate-fade-in text-left">
+      <div className="flex justify-between items-center mb-4 pb-2 border-b border-white/10">
+        <h3 className="text-xs font-bold text-gray-300 uppercase tracking-wider flex items-center">
             <AdjustmentsHorizontalIcon className="w-3 h-3 mr-1.5 text-blue-400" />
             Audio Tuner
         </h3>
-        <button onClick={onClose} className="text-text-secondary hover:text-text-primary p-1 rounded-full hover:bg-surface-hover" title="Close"><ChevronDownIcon className="w-3 h-3" /></button>
+        <button onClick={onClose} className="text-gray-500 hover:text-white p-1 rounded-full hover:bg-white/10" title="Close"><ChevronDownIcon className="w-3 h-3" /></button>
       </div>
       
       <div className="space-y-5">
         {/* Speed Slider */}
         <div>
           <div className="flex justify-between text-xs mb-1.5">
-            <span className="text-text-primary font-medium">Playback Speed</span>
-            <span className="text-blue-400 font-mono bg-blue-500/10 px-1.5 rounded border border-blue-500/30">{playbackRate.toFixed(2)}x</span>
+            <span className="text-gray-200 font-medium">Playback Speed</span>
+            <span className="text-blue-400 font-mono bg-blue-900/20 px-1.5 rounded border border-blue-500/30">{playbackRate.toFixed(2)}x</span>
           </div>
           <input
             type="range"
@@ -113,9 +112,9 @@ const AudioTuner: React.FC<AudioTunerProps> = memo(({ triggerRef, onClose }) => 
             step="0.05"
             value={playbackRate}
             onChange={(e) => setPlaybackSpeed(parseFloat(e.target.value))}
-            className="w-full h-1.5 bg-surface-hover rounded-lg appearance-none cursor-pointer accent-blue-500 hover:accent-blue-400"
+            className="w-full h-1.5 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-blue-500 hover:accent-blue-400"
           />
-          <div className="flex justify-between text-[10px] text-text-secondary mt-1">
+          <div className="flex justify-between text-[10px] text-gray-500 mt-1">
             <span>Slow (0.25)</span>
             <span>Fast (3.0)</span>
           </div>
@@ -124,9 +123,9 @@ const AudioTuner: React.FC<AudioTunerProps> = memo(({ triggerRef, onClose }) => 
         {/* Advanced Toggle */}
         <button 
             onClick={() => setShowAdvanced(!showAdvanced)}
-            className="w-full flex items-center justify-between text-xs font-medium text-text-secondary hover:text-text-primary py-2 border-t border-border transition-colors group focus:outline-none"
+            className="w-full flex items-center justify-between text-xs font-medium text-gray-400 hover:text-white py-2 border-t border-white/10 transition-colors group focus:outline-none"
         >
-            <span className="group-hover:text-purple-400 transition-colors">Advanced Settings</span>
+            <span className="group-hover:text-purple-300 transition-colors">Advanced Settings</span>
             {showAdvanced ? <ChevronUpIcon className="w-3 h-3 text-purple-400" /> : <ChevronDownIcon className="w-3 h-3" />}
         </button>
 
@@ -136,8 +135,8 @@ const AudioTuner: React.FC<AudioTunerProps> = memo(({ triggerRef, onClose }) => 
                 {/* Grain Size Slider */}
                 <div>
                     <div className="flex justify-between text-xs mb-1">
-                        <span className="text-text-secondary">Grain Size</span>
-                        <span className="text-purple-400 font-mono">{grainSize.toFixed(2)}s</span>
+                        <span className="text-gray-400">Grain Size</span>
+                        <span className="text-purple-300 font-mono">{grainSize.toFixed(2)}s</span>
                     </div>
                     <input
                         type="range"
@@ -146,9 +145,9 @@ const AudioTuner: React.FC<AudioTunerProps> = memo(({ triggerRef, onClose }) => 
                         step="0.01"
                         value={grainSize}
                         onChange={(e) => setGrainSize(parseFloat(e.target.value))}
-                        className="w-full h-1.5 bg-surface-hover rounded-lg appearance-none cursor-pointer accent-purple-500 hover:accent-purple-400"
+                        className="w-full h-1.5 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-purple-500 hover:accent-purple-400"
                     />
-                    <div className="flex justify-between text-[10px] text-text-secondary mt-1">
+                    <div className="flex justify-between text-[10px] text-gray-500 mt-1">
                         <span>Tight</span>
                         <span>Smooth</span>
                     </div>
@@ -157,8 +156,8 @@ const AudioTuner: React.FC<AudioTunerProps> = memo(({ triggerRef, onClose }) => 
                 {/* Overlap Slider */}
                 <div>
                     <div className="flex justify-between text-xs mb-1">
-                        <span className="text-text-secondary">Overlap</span>
-                        <span className="text-fuchsia-400 font-mono">{overlap.toFixed(2)}s</span>
+                        <span className="text-gray-400">Overlap</span>
+                        <span className="text-fuchsia-300 font-mono">{overlap.toFixed(2)}s</span>
                     </div>
                     <input
                         type="range"
@@ -167,9 +166,9 @@ const AudioTuner: React.FC<AudioTunerProps> = memo(({ triggerRef, onClose }) => 
                         step="0.01"
                         value={overlap}
                         onChange={(e) => setOverlap(parseFloat(e.target.value))}
-                        className="w-full h-1.5 bg-surface-hover rounded-lg appearance-none cursor-pointer accent-fuchsia-500 hover:accent-fuchsia-400"
+                        className="w-full h-1.5 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-fuchsia-500 hover:accent-fuchsia-400"
                     />
-                    <div className="flex justify-between text-[10px] text-text-secondary mt-1">
+                    <div className="flex justify-between text-[10px] text-gray-500 mt-1">
                         <span>Choppy</span>
                         <span>Seamless</span>
                     </div>

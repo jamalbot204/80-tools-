@@ -125,7 +125,7 @@ const InputActions: React.FC<InputActionsProps> = memo(({
                     ref={attachBtnRef}
                     onClick={handleAttachBtnClick} 
                     disabled={isDisabledGeneral} 
-                    className={`p-2 rounded-full transition-colors disabled:opacity-50 ${isAttachMenuOpen ? 'text-primary bg-primary/10' : 'text-text-secondary hover:text-text-primary hover:bg-surface-hover'}`} 
+                    className={`p-2 rounded-full transition-colors disabled:opacity-50 ${isAttachMenuOpen ? 'text-[var(--aurora-accent-primary)] bg-[var(--aurora-accent-primary)]/10' : 'text-gray-400 hover:text-white hover:bg-white/10'}`} 
                     title={t.attachFiles}
                 >
                     <PaperClipIcon className="w-5 h-5" />
@@ -135,19 +135,19 @@ const InputActions: React.FC<InputActionsProps> = memo(({
                 {isAttachMenuOpen && createPortal(
                     <div 
                         ref={menuRef}
-                        className="bg-surface border border-border rounded-lg shadow-xl p-1 min-w-[160px] flex flex-col gap-1 backdrop-blur-md"
+                        className="aurora-panel rounded-lg shadow-xl p-1 min-w-[160px] flex flex-col gap-1 border border-white/10 bg-[rgba(20,20,20,0.95)] backdrop-blur-md"
                         style={menuStyle}
                     >
                         <button 
                             onClick={() => { fileInputRef.current?.click(); setIsAttachMenuOpen(false); }}
-                            className="flex items-center px-3 py-2 text-xs font-medium text-text-primary hover:bg-surface-hover rounded-md transition-colors w-full text-left"
+                            className="flex items-center px-3 py-2 text-xs font-medium text-gray-200 hover:bg-white/10 rounded-md transition-colors w-full text-left"
                         >
                             <PlusIcon className="w-4 h-4 mr-2 text-green-400" />
                             {t.addFiles}
                         </button>
                         <button 
                             onClick={() => { onViewAttachments(); setIsAttachMenuOpen(false); }}
-                            className="flex items-center px-3 py-2 text-xs font-medium text-text-primary hover:bg-surface-hover rounded-md transition-colors w-full text-left"
+                            className="flex items-center px-3 py-2 text-xs font-medium text-gray-200 hover:bg-white/10 rounded-md transition-colors w-full text-left"
                         >
                             <FolderOpenIcon className="w-4 h-4 mr-2 text-orange-400" />
                             {t.chatAttachments}
@@ -162,7 +162,7 @@ const InputActions: React.FC<InputActionsProps> = memo(({
                     <button 
                         onClick={onToggleInfoInput} 
                         disabled={isLoading || isAutoSendingActive || isSelectionModeActive} 
-                        className={`p-2 rounded-full transition-colors disabled:opacity-50 ${isInfoInputModeActive ? 'bg-yellow-500/20 text-yellow-300' : 'text-text-secondary hover:text-text-primary hover:bg-surface-hover'}`} 
+                        className={`p-2 rounded-full transition-colors disabled:opacity-50 ${isInfoInputModeActive ? 'bg-yellow-500/20 text-yellow-300' : 'text-gray-400 hover:text-white hover:bg-white/10'}`} 
                         title={isInfoInputModeActive ? t.disableContextInput : t.enableContextInput}
                     >
                         <InfoIcon className="w-5 h-5" />
@@ -193,7 +193,7 @@ const InputActions: React.FC<InputActionsProps> = memo(({
                     className={`p-2 rounded-full transition-all duration-200 disabled:opacity-50 
                         ${isRecording 
                             ? 'bg-red-500/20 text-red-400 animate-pulse shadow-[0_0_10px_rgba(239,68,68,0.4)]' 
-                            : 'text-text-secondary hover:text-text-primary hover:bg-surface-hover'
+                            : 'text-gray-400 hover:text-white hover:bg-white/10'
                         }`}
                     title={isRecording ? "Stop Recording" : "Voice Input"}
                 >
@@ -218,7 +218,7 @@ const InputActions: React.FC<InputActionsProps> = memo(({
                     <button 
                         onClick={onSend} 
                         disabled={!hasValidInput || isFileProcessing || isCharacterMode || isAutoSendingActive || isSelectionModeActive || isRecording} 
-                        className={`p-2.5 bg-primary text-text-onAccent rounded-full hover:bg-primary-hover transition-all shadow-lg shadow-blue-500/30 disabled:opacity-50 disabled:shadow-none ${isCharacterMode ? 'hidden' : ''}`} 
+                        className={`p-2.5 bg-[var(--aurora-accent-primary)] text-white rounded-full hover:bg-blue-600 transition-all shadow-lg shadow-blue-500/30 disabled:opacity-50 disabled:shadow-none ${isCharacterMode ? 'hidden' : ''}`} 
                         aria-label={t.sendMessage}
                     >
                         <SendIcon className="w-5 h-5" />

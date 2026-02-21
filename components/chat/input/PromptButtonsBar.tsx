@@ -17,11 +17,11 @@ const PromptButtonsBar: React.FC<PromptButtonsBarProps> = memo(({ onInsert, onSe
     const { openPromptButtonManager } = useSettingsUI();
 
     return (
-        <div className="flex items-center px-3 py-2 bg-surface-hover/50 border-b border-border gap-2 overflow-x-auto hide-scrollbar rounded-t-[var(--aurora-input-radius)]">
+        <div className="flex items-center px-3 py-2 bg-black/20 border-b border-white/5 gap-2 overflow-x-auto hide-scrollbar rounded-t-[var(--aurora-input-radius)]">
             {promptButtons.length === 0 && (
                 <button 
                     onClick={openPromptButtonManager}
-                    className="text-[10px] text-text-secondary hover:text-text-primary flex items-center px-2 py-1 rounded hover:bg-surface transition-colors whitespace-nowrap"
+                    className="text-[10px] text-gray-500 hover:text-gray-300 flex items-center px-2 py-1 rounded hover:bg-white/5 transition-colors whitespace-nowrap"
                 >
                     <PlusIcon className="w-3 h-3 mr-1" />
                     Add Quick Action
@@ -50,7 +50,7 @@ const PromptButtonsBar: React.FC<PromptButtonsBarProps> = memo(({ onInsert, onSe
 
             <button 
                 onClick={openPromptButtonManager}
-                className="p-1.5 text-text-secondary hover:text-text-primary rounded-full hover:bg-surface transition-colors flex-shrink-0"
+                className="p-1.5 text-gray-500 hover:text-white rounded-full hover:bg-white/10 transition-colors flex-shrink-0"
                 title="Manage Prompt Buttons"
             >
                 <CogIcon className="w-3.5 h-3.5" />

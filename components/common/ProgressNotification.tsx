@@ -1,4 +1,3 @@
-
 import React, { memo } from 'react';
 import { useProgressStore } from '../../store/useProgressStore.ts';
 import { CheckCircleIcon, XCircleIcon } from './Icons.tsx';
@@ -20,7 +19,7 @@ const ProgressNotification: React.FC = memo(() => {
         const isSuccess = item.status === 'success';
         const isError = item.status === 'error';
 
-        let borderColor = 'border-border';
+        let borderColor = 'border-[var(--aurora-border)]';
         if (isSuccess) borderColor = 'border-green-500/50';
         if (isError) borderColor = 'border-red-500/50';
 
@@ -28,7 +27,7 @@ const ProgressNotification: React.FC = memo(() => {
           <div
             key={item.id}
             role="alert"
-            className={`bg-surface border p-4 rounded-lg shadow-2xl flex flex-col transition-all duration-300 ease-in-out animate-fade-in-right ${borderColor}`}
+            className={`aurora-panel p-4 rounded-lg shadow-2xl flex flex-col transition-all duration-300 ease-in-out animate-fade-in-right ${borderColor}`}
           >
             <div className="flex justify-between items-start">
               <div className="flex-grow">
@@ -41,14 +40,14 @@ const ProgressNotification: React.FC = memo(() => {
                       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                     </svg>
                   )}
-                  <h3 className="text-sm font-semibold text-text-primary">{item.title}</h3>
+                  <h3 className="text-sm font-semibold text-gray-100">{item.title}</h3>
                 </div>
-                <p className="text-xs text-text-secondary mt-1">{item.message}</p>
+                <p className="text-xs text-gray-300 mt-1">{item.message}</p>
               </div>
               {isRunning && item.onCancel && (
                 <button
                   onClick={() => cancelProgress(item.id)}
-                  className="p-1.5 text-xs text-text-secondary hover:text-text-primary hover:bg-surface-hover rounded-md transition-colors"
+                  className="p-1.5 text-xs text-gray-400 hover:text-white rounded-md transition-colors"
                   aria-label="Cancel process"
                 >
                   Cancel
@@ -57,7 +56,7 @@ const ProgressNotification: React.FC = memo(() => {
                {isError && (
                 <button
                   onClick={() => removeProgress(item.id)}
-                  className="p-1.5 text-xs text-text-secondary hover:text-text-primary hover:bg-surface-hover rounded-md transition-colors"
+                  className="p-1.5 text-xs text-gray-400 hover:text-white rounded-md transition-colors"
                   aria-label="Close notification"
                 >
                   Close
@@ -66,9 +65,9 @@ const ProgressNotification: React.FC = memo(() => {
             </div>
             {isRunning && (
               <div className="mt-3">
-                <div className="w-full bg-surface-hover rounded-full h-1.5 overflow-hidden">
+                <div className="w-full bg-black/30 rounded-full h-1.5">
                   <div
-                    className="bg-primary h-1.5 rounded-full transition-all duration-300 ease-linear"
+                    className="bg-blue-500 h-1.5 rounded-full transition-all duration-300 ease-linear"
                     style={{ width: `${item.progress}%` }}
                   ></div>
                 </div>

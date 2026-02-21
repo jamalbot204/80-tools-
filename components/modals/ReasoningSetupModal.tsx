@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useCallback, memo } from 'react';
 import { useSettingsUI } from '../../store/ui/useSettingsUI.ts';
 import { useActiveChatStore } from '../../store/useActiveChatStore.ts';
@@ -21,18 +20,18 @@ const StepItem: React.FC<{
     onEditInstruction: (id: string) => void;
 }> = memo(({ step, index, onUpdate, onDelete, onMove, isFirst, isLast, onEditInstruction }) => {
     return (
-        <div className="relative p-3 mb-3 rounded-md bg-surface-hover border border-border flex flex-col gap-2 group transition-all hover:bg-surface">
+        <div className="relative p-3 mb-3 rounded-md bg-black/20 border border-white/10 flex flex-col gap-2 group transition-all hover:bg-white/5">
             <div className="flex items-center justify-between">
                 <div className="flex items-center">
-                    <div className="mr-2 p-1 text-text-secondary cursor-grab active:cursor-grabbing">
+                    <div className="mr-2 p-1 text-gray-500 cursor-grab active:cursor-grabbing">
                         <GripVerticalIcon className="w-4 h-4" />
                     </div>
-                    <span className="text-xs font-bold text-text-secondary uppercase tracking-wider">Step {index + 1}</span>
+                    <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">Step {index + 1}</span>
                 </div>
                 <div className="flex items-center space-x-1">
-                    <button onClick={() => onMove(index, 'up')} disabled={isFirst} className="p-1 text-text-secondary hover:text-text-primary disabled:opacity-30">▲</button>
-                    <button onClick={() => onMove(index, 'down')} disabled={isLast} className="p-1 text-text-secondary hover:text-text-primary disabled:opacity-30">▼</button>
-                    <button onClick={() => onDelete(step.id)} className="p-1 text-text-secondary hover:text-red-400 ml-2" title="Delete Step"><TrashIcon className="w-4 h-4" /></button>
+                    <button onClick={() => onMove(index, 'up')} disabled={isFirst} className="p-1 text-gray-500 hover:text-white disabled:opacity-30">▲</button>
+                    <button onClick={() => onMove(index, 'down')} disabled={isLast} className="p-1 text-gray-500 hover:text-white disabled:opacity-30">▼</button>
+                    <button onClick={() => onDelete(step.id)} className="p-1 text-gray-500 hover:text-red-400 ml-2" title="Delete Step"><TrashIcon className="w-4 h-4" /></button>
                 </div>
             </div>
             <input 
@@ -40,16 +39,16 @@ const StepItem: React.FC<{
                 value={step.title}
                 onChange={(e) => onUpdate(step.id, 'title', e.target.value)}
                 placeholder="Step Title (e.g. Analysis)"
-                className="w-full p-2 text-sm bg-input-bg border border-border rounded focus:border-purple-500 focus:outline-none text-purple-400 font-medium"
+                className="w-full p-2 text-sm bg-black/30 border border-white/10 rounded focus:border-purple-500 focus:outline-none text-purple-200 font-medium"
             />
             <div className="relative">
                 <div 
-                    className="w-full p-2 text-sm bg-input-bg border border-border rounded text-text-primary h-20 overflow-y-auto cursor-pointer hover:border-purple-500/50 transition-colors"
+                    className="w-full p-2 text-sm bg-black/30 border border-white/10 rounded text-gray-300 h-20 overflow-y-auto cursor-pointer hover:border-purple-500/50 transition-colors"
                     onClick={() => onEditInstruction(step.id)}
                 >
-                    {step.instruction || <span className="italic text-text-secondary">No instruction...</span>}
+                    {step.instruction || <span className="italic text-gray-500">No instruction...</span>}
                 </div>
-                <button onClick={() => onEditInstruction(step.id)} className="absolute top-1 right-1 p-1 text-text-secondary hover:text-purple-300 bg-surface rounded" title="Edit full instruction"><PencilIcon className="w-3 h-3" /></button>
+                <button onClick={() => onEditInstruction(step.id)} className="absolute top-1 right-1 p-1 text-gray-400 hover:text-purple-300 bg-black/40 rounded" title="Edit full instruction"><PencilIcon className="w-3 h-3" /></button>
             </div>
         </div>
     );
@@ -154,7 +153,7 @@ const ReasoningSetupModal: React.FC = memo(() => {
 
     const footerButtons = (
         <>
-            <button onClick={closeReasoningSetupModal} className="px-4 py-2 text-sm font-medium text-text-secondary bg-surface-hover rounded hover:bg-surface">
+            <button onClick={closeReasoningSetupModal} className="px-4 py-2 text-sm font-medium text-gray-300 bg-white/5 rounded hover:bg-white/10">
                 {t.cancel}
             </button>
             <button onClick={handleSave} className="px-4 py-2 text-sm font-medium text-white bg-[var(--aurora-accent-primary)] rounded hover:shadow-lg hover:shadow-blue-500/30 flex items-center">
@@ -172,22 +171,22 @@ const ReasoningSetupModal: React.FC = memo(() => {
                 headerIcon={<BrainIcon className="w-5 h-5 text-fuchsia-400" />}
                 footer={footerButtons}
             >
-                <div className="text-sm text-text-secondary mb-4 bg-fuchsia-900/10 p-3 rounded border border-fuchsia-500/20">
+                <div className="text-sm text-gray-400 mb-4 bg-fuchsia-900/10 p-3 rounded border border-fuchsia-500/20">
                     <p>Define a sequence of thinking steps. The model will execute these sequentially before providing the final answer. This creates a powerful "Chain of Thought" agent.</p>
                 </div>
 
                 <div className="space-y-4">
                     {/* System Instruction */}
-                    <div className="bg-surface-hover p-3 rounded border border-border">
+                    <div className="bg-black/20 p-3 rounded border border-white/10">
                         <div className="flex justify-between items-center mb-2">
                             <div className="flex items-center">
                                 <UserIcon className="w-4 h-4 mr-2 text-fuchsia-400" />
-                                <label className="text-sm font-bold text-text-primary">Agent System Instructions</label>
+                                <label className="text-sm font-bold text-gray-300">Agent System Instructions</label>
                             </div>
                             <button onClick={() => openEditModal('agent_instruction')} className="text-xs text-fuchsia-300 hover:text-fuchsia-200 flex items-center bg-fuchsia-500/10 px-2 py-1 rounded border border-fuchsia-500/20"><PencilIcon className="w-3 h-3 mr-1"/> Edit</button>
                         </div>
                         <div 
-                            className="w-full p-2.5 text-sm bg-input-bg border border-border rounded text-text-primary h-24 overflow-y-auto whitespace-pre-wrap cursor-pointer hover:border-fuchsia-500/30 transition-colors"
+                            className="w-full p-2.5 text-sm bg-black/30 border border-white/5 rounded text-gray-400 h-24 overflow-y-auto whitespace-pre-wrap cursor-pointer hover:border-fuchsia-500/30 transition-colors"
                             onClick={() => openEditModal('agent_instruction')}
                         >
                             {agentInstruction}
@@ -197,13 +196,13 @@ const ReasoningSetupModal: React.FC = memo(() => {
                     {/* Steps List */}
                     <div>
                         <div className="flex justify-between items-center mb-2">
-                            <h3 className="text-sm font-bold text-text-primary">Execution Steps</h3>
+                            <h3 className="text-sm font-bold text-gray-300">Execution Steps</h3>
                             <button onClick={handleAddStep} className="flex items-center px-2 py-1 text-xs font-medium text-fuchsia-300 bg-fuchsia-500/10 rounded hover:bg-fuchsia-500/20 transition-colors"><PlusIcon className="w-3.5 h-3.5 mr-1" /> Add Step</button>
                         </div>
                         
                         {steps.length === 0 && (
-                            <div className="text-center py-8 border-2 border-dashed border-border rounded-lg">
-                                <p className="text-text-secondary">No steps defined.</p>
+                            <div className="text-center py-8 border-2 border-dashed border-gray-700 rounded-lg">
+                                <p className="text-gray-500">No steps defined.</p>
                                 <button onClick={handleResetDefault} className="text-xs text-blue-400 hover:underline mt-2">Load Default Template</button>
                             </div>
                         )}

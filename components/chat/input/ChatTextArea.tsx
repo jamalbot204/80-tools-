@@ -25,12 +25,13 @@ const ChatTextArea = memo(forwardRef<ChatTextAreaHandle, ChatTextAreaProps>(({
     onEmptyChange 
 }, ref) => {
     const [inputMessage, setInputMessage] = useState('');
-    const textareaRef = useAutoResizeTextarea<HTMLTextAreaElement>(inputMessage, 200);
+    const textareaRef = useAutoResizeTextarea<HTMLTextAreaElement>(inputMessage);
 
     useImperativeHandle(ref, () => ({
         getText: () => inputMessage,
         clear: () => {
             setInputMessage('');
+            // Ensure we notify parent it's empty now
             onEmptyChange(true);
         },
         setText: (text: string) => {
@@ -48,6 +49,8 @@ const ChatTextArea = memo(forwardRef<ChatTextAreaHandle, ChatTextAreaProps>(({
         const isEmpty = newValue.trim() === '';
         
         setInputMessage(newValue);
+        
+        // Only notify parent if the empty state changes to minimize re-renders
         if (wasEmpty !== isEmpty) {
             onEmptyChange(isEmpty);
         }
@@ -64,7 +67,7 @@ const ChatTextArea = memo(forwardRef<ChatTextAreaHandle, ChatTextAreaProps>(({
         <textarea 
             ref={textareaRef} 
             rows={1} 
-            className="flex-grow p-3 bg-transparent text-text-primary placeholder-text-secondary/50 focus:outline-none resize-none hide-scrollbar text-sm sm:text-base leading-relaxed font-sans transition-all selection:bg-primary/30" 
+            className="flex-grow p-2.5 bg-transparent text-gray-100 placeholder-gray-500 focus:outline-none resize-none hide-scrollbar text-sm sm:text-base leading-relaxed max-h-[200px]" 
             placeholder={placeholder} 
             value={inputMessage} 
             onChange={handleChange} 

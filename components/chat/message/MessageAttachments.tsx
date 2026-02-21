@@ -31,7 +31,7 @@ const MessageAttachments: React.FC<MessageAttachmentsProps> = memo(({ messageId,
     return (
         <div className={`mt-2 grid gap-2 ${attachments.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}>
             {attachments.map(attachment => (
-                <div key={attachment.id} className="relative group/attachment border border-border rounded-md overflow-hidden bg-surface flex flex-col justify-center items-center min-h-[100px]">
+                <div key={attachment.id} className="relative group/attachment border border-white/10 rounded-md overflow-hidden bg-black/20 flex flex-col justify-center items-center min-h-[100px]">
                     {attachment.mimeType.startsWith('image/') && attachment.type === 'image' && attachment.mimeType !== 'application/pdf' ? (
                         <div className="w-full h-full flex items-center justify-center bg-black/10 aspect-video">
                             <img src={attachment.dataUrl} alt={attachment.name} className="max-w-full max-h-60 object-contain rounded-md cursor-pointer" onClick={() => attachment.dataUrl && window.open(attachment.dataUrl, '_blank')}/>
@@ -41,9 +41,9 @@ const MessageAttachments: React.FC<MessageAttachmentsProps> = memo(({ messageId,
                             <video src={attachment.dataUrl} controls className="w-full h-full object-contain rounded-md"/>
                         </div>
                     ) : (
-                        <div className="p-2 w-full h-full flex flex-col items-center justify-center bg-transparent transition-colors hover:bg-surface-hover cursor-pointer aspect-video" onClick={() => attachment.dataUrl && window.open(attachment.dataUrl, '_blank')}>
+                        <div className="p-2 w-full h-full flex flex-col items-center justify-center bg-transparent transition-colors hover:bg-white/5 cursor-pointer aspect-video" onClick={() => attachment.dataUrl && window.open(attachment.dataUrl, '_blank')}>
                             <DocumentIcon className="w-8 h-8 mb-1 text-gray-300" />
-                            <span className="text-xs text-text-secondary text-center break-all px-1">{attachment.name}</span>
+                            <span className="text-xs text-gray-300 text-center break-all px-1">{attachment.name}</span>
                         </div>
                     )}
                     <div className="absolute top-1 right-1 flex space-x-1 opacity-0 group-hover/attachment:opacity-100 transition-opacity">

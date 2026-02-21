@@ -28,8 +28,6 @@ const TtsSettingsModal: React.FC<TtsSettingsModalProps> = memo(({ isOpen: propIs
   const [isInstructionModalOpen, setIsInstructionModalOpen] = useState(false);
   const [areButtonsDisabled, setAreButtonsDisabled] = useState(true);
 
-  const inputClasses = "bg-input-bg border border-border text-text-primary rounded-input focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-text-secondary/50";
-
   useEffect(() => {
     if (showModal) {
       setAreButtonsDisabled(true);
@@ -124,17 +122,17 @@ const TtsSettingsModal: React.FC<TtsSettingsModalProps> = memo(({ isOpen: propIs
   return (
     <>
       <div className="fixed inset-0 bg-black/60 z-50 flex justify-center items-center p-4 backdrop-blur-md" onClick={handleClose}>
-        <div className="bg-surface border border-border p-0 rounded-3xl shadow-aurora-lg w-full sm:max-w-md max-h-[90vh] flex flex-col text-text-primary relative overflow-hidden animate-modal-open" onClick={(e) => e.stopPropagation()}>
+        <div className="aurora-panel p-0 rounded-lg shadow-2xl w-full sm:max-w-md max-h-[90vh] flex flex-col text-gray-200 relative overflow-hidden" onClick={(e) => e.stopPropagation()}>
           
-          <div className="p-5 flex justify-between items-center bg-surface-hover/50">
-            <h2 className="text-xl font-bold text-text-primary flex items-center tracking-tight">
+          <div className="p-5 flex justify-between items-center bg-[rgba(13,15,24,0.3)] border-b border-[var(--aurora-border)]">
+            <h2 className="text-xl font-semibold text-gray-100 flex items-center">
                 <SpeakerWaveIcon className="w-5 h-5 mr-3 text-emerald-400" />
                 {t.ttsSettings}
             </h2>
             <button
               onClick={handleClose}
               disabled={areButtonsDisabled}
-              className="text-text-secondary p-2 rounded-full hover:bg-surface-active hover:text-text-primary transition-colors disabled:opacity-60"
+              className="text-gray-400 p-1.5 rounded-full hover:bg-white/10 hover:text-white transition-colors disabled:opacity-60"
               aria-label={t.close}
             >
               <CloseIcon className="w-6 h-6" />
@@ -144,35 +142,35 @@ const TtsSettingsModal: React.FC<TtsSettingsModalProps> = memo(({ isOpen: propIs
           <div className="flex-grow min-h-0 overflow-y-auto p-5 space-y-4 custom-scrollbar">
             <fieldset disabled={areButtonsDisabled} className="space-y-4">
               
-              <div className="relative p-4 rounded-r-xl rounded-l-md border border-border border-l-4 border-l-emerald-500 bg-gradient-to-r from-emerald-500/5 to-transparent">
+              <div className="relative p-4 rounded-r-xl rounded-l-md border border-white/10 border-l-4 border-l-emerald-500 bg-gradient-to-r from-emerald-500/5 to-transparent">
                 <h3 className="text-sm font-bold text-emerald-400 uppercase tracking-wider mb-3 flex items-center">
                     <SpeakerWaveIcon className="w-4 h-4 mr-2" /> Engine Config
                 </h3>
                 <div className="space-y-3 pl-1">
                     <div>
-                        <label htmlFor="tts-model" className="block text-xs font-medium text-text-primary mb-1">{t.ttsModel}</label>
-                        <select id="tts-model" name="tts-model" className={`w-full p-2 ${inputClasses} border-emerald-500/20 text-sm focus:border-emerald-500`} value={localTtsSettings.model} onChange={handleModelChange}>
-                            {TTS_MODELS.map(model => (<option key={model.id} value={model.id} className="bg-surface">{model.name}</option>))}
+                        <label htmlFor="tts-model" className="block text-xs font-medium text-gray-300 mb-1">{t.ttsModel}</label>
+                        <select id="tts-model" name="tts-model" className="w-full p-2 aurora-select text-sm border-emerald-500/20 focus:border-emerald-500" value={localTtsSettings.model} onChange={handleModelChange}>
+                            {TTS_MODELS.map(model => (<option key={model.id} value={model.id}>{model.name}</option>))}
                         </select>
                     </div>
                     <div>
-                        <label htmlFor="tts-voice" className="block text-xs font-medium text-text-primary mb-1">{t.voice}</label>
+                        <label htmlFor="tts-voice" className="block text-xs font-medium text-gray-300 mb-1">{t.voice}</label>
                         <select
                             id="tts-voice"
                             name="tts-voice"
-                            className={`w-full p-2 ${inputClasses} border-emerald-500/20 text-sm focus:border-emerald-500`}
+                            className="w-full p-2 aurora-select text-sm border-emerald-500/20 focus:border-emerald-500"
                             value={localTtsSettings.voice}
                             onChange={handleVoiceChange}
                         >
                             <option value="" disabled>Select a voice...</option>
-                            <optgroup label={t.male} className="bg-surface">
+                            <optgroup label={t.male}>
                             {TTS_VOICES_MALE.map(voice => (
-                                <option key={voice.id} value={voice.id} className="bg-surface">{voice.name} ({voice.description})</option>
+                                <option key={voice.id} value={voice.id}>{voice.name} ({voice.description})</option>
                             ))}
                             </optgroup>
-                            <optgroup label={t.female} className="bg-surface">
+                            <optgroup label={t.female}>
                             {TTS_VOICES_FEMALE.map(voice => (
-                                <option key={voice.id} value={voice.id} className="bg-surface">{voice.name} ({voice.description})</option>
+                                <option key={voice.id} value={voice.id}>{voice.name} ({voice.description})</option>
                             ))}
                             </optgroup>
                         </select>
@@ -180,7 +178,7 @@ const TtsSettingsModal: React.FC<TtsSettingsModalProps> = memo(({ isOpen: propIs
                     {/* Temperature Slider */}
                     <div>
                         <div className="flex justify-between mb-1">
-                            <label htmlFor="tts-temperature" className="text-xs font-medium text-text-primary">Temperature (Variability)</label>
+                            <label htmlFor="tts-temperature" className="text-xs font-medium text-gray-300">Temperature (Variability)</label>
                             <span className="text-xs text-emerald-400 font-mono">{localTtsSettings.temperature?.toFixed(1) ?? "1.0"}</span>
                         </div>
                         <input
@@ -194,7 +192,7 @@ const TtsSettingsModal: React.FC<TtsSettingsModalProps> = memo(({ isOpen: propIs
                             value={localTtsSettings.temperature ?? 1.0}
                             onChange={handleTemperatureChange}
                         />
-                        <div className="flex justify-between text-[10px] text-text-secondary mt-1">
+                        <div className="flex justify-between text-[10px] text-gray-500 mt-1">
                             <span>Stable (0.0)</span>
                             <span>Expressive (2.0)</span>
                         </div>
@@ -202,57 +200,57 @@ const TtsSettingsModal: React.FC<TtsSettingsModalProps> = memo(({ isOpen: propIs
                 </div>
               </div>
 
-              <div className="relative p-4 rounded-r-xl rounded-l-md border border-border border-l-4 border-l-cyan-500 bg-gradient-to-r from-cyan-500/5 to-transparent">
+              <div className="relative p-4 rounded-r-xl rounded-l-md border border-white/10 border-l-4 border-l-cyan-500 bg-gradient-to-r from-cyan-500/5 to-transparent">
                 <h3 className="text-sm font-bold text-cyan-400 uppercase tracking-wider mb-3 flex items-center">
                     <CogIcon className="w-4 h-4 mr-2" /> Behavior
                 </h3>
                 <div className="space-y-3 pl-1">
                     <div>
                         <div className="flex items-center justify-between">
-                            <label htmlFor="autoPlayNewMessages" className="text-sm text-text-primary cursor-pointer">{t.autoPlayNewMessages}</label>
-                            <input id="autoPlayNewMessages" name="autoPlayNewMessages" type="checkbox" className="h-4 w-4 text-cyan-500 bg-input-bg border-border rounded focus:ring-cyan-500 cursor-pointer" checked={localTtsSettings.autoPlayNewMessages ?? false} onChange={handleAutoPlayChange} />
+                            <label htmlFor="autoPlayNewMessages" className="text-sm text-gray-200 cursor-pointer">{t.autoPlayNewMessages}</label>
+                            <input id="autoPlayNewMessages" name="autoPlayNewMessages" type="checkbox" className="h-4 w-4 text-cyan-500 bg-black/30 border-white/20 rounded focus:ring-cyan-500 focus:ring-offset-black cursor-pointer" checked={localTtsSettings.autoPlayNewMessages ?? false} onChange={handleAutoPlayChange} />
                         </div>
-                        <p className="text-xs text-text-secondary mt-1">{t.autoPlayDesc}</p>
+                        <p className="text-xs text-gray-400 mt-1">{t.autoPlayDesc}</p>
                     </div>
                     <div>
-                        <label htmlFor="tts-max-words" className="block text-xs font-medium text-text-primary mb-1">{t.maxWordsPerSegment}</label>
+                        <label htmlFor="tts-max-words" className="block text-xs font-medium text-gray-300 mb-1">{t.maxWordsPerSegment}</label>
                         <input 
                             type="number" 
                             id="tts-max-words" 
                             name="tts-max-words" 
-                            className={`w-full p-2 ${inputClasses} border-cyan-500/20 text-sm focus:border-cyan-500`} 
+                            className="w-full p-2 aurora-input text-sm border-cyan-500/20 focus:border-cyan-500" 
                             value={localTtsSettings.maxWordsPerSegment ?? ''} 
                             onChange={handleMaxWordsChange} 
                             step="10" 
                             placeholder="Default: No split (999999)" 
                         />
-                        <p className="text-xs text-text-secondary mt-1">{t.maxWordsDesc}</p>
+                        <p className="text-xs text-gray-400 mt-1">{t.maxWordsDesc}</p>
                     </div>
                 </div>
               </div>
 
-              <div className="relative p-4 rounded-r-xl rounded-l-md border border-border border-l-4 border-l-purple-500 bg-gradient-to-r from-purple-500/5 to-transparent">
+              <div className="relative p-4 rounded-r-xl rounded-l-md border border-white/10 border-l-4 border-l-purple-500 bg-gradient-to-r from-purple-500/5 to-transparent">
                 <h3 className="text-sm font-bold text-purple-400 uppercase tracking-wider mb-3 flex items-center">
                     <UserIcon className="w-4 h-4 mr-2" /> Persona
                 </h3>
                 <div className="pl-1">
-                    <label className="block text-xs font-medium text-text-primary mb-1">{t.ttsSystemInstruction}</label>
-                    <button type="button" onClick={handleOpenInstructionModal} className="w-full p-2 bg-input-bg text-left flex justify-between items-center transition-shadow hover:shadow-[0_0_12px_2px_rgba(168,85,247,0.4)] border border-purple-500/20 group rounded-input">
-                        <span className={`truncate text-sm ${localTtsSettings.systemInstruction ? 'text-text-primary' : 'text-text-secondary italic'}`} title={localTtsSettings.systemInstruction || t.ttsSystemInstructionPlaceholder}>{localTtsSettings.systemInstruction ? (localTtsSettings.systemInstruction.length > 40 ? localTtsSettings.systemInstruction.substring(0, 40) + "..." : localTtsSettings.systemInstruction) : t.ttsSystemInstructionPlaceholder}</span>
-                        <PencilIcon className="w-3.5 h-3.5 text-text-secondary group-hover:text-purple-400 flex-shrink-0 ml-2" />
+                    <label className="block text-xs font-medium text-gray-300 mb-1">{t.ttsSystemInstruction}</label>
+                    <button type="button" onClick={handleOpenInstructionModal} className="w-full p-2 aurora-input text-left flex justify-between items-center transition-shadow hover:shadow-[0_0_12px_2px_rgba(168,85,247,0.4)] border-purple-500/20 group">
+                        <span className={`truncate text-sm ${localTtsSettings.systemInstruction ? 'text-gray-200' : 'text-gray-500 italic'}`} title={localTtsSettings.systemInstruction || t.ttsSystemInstructionPlaceholder}>{localTtsSettings.systemInstruction ? (localTtsSettings.systemInstruction.length > 40 ? localTtsSettings.systemInstruction.substring(0, 40) + "..." : localTtsSettings.systemInstruction) : t.ttsSystemInstructionPlaceholder}</span>
+                        <PencilIcon className="w-3.5 h-3.5 text-gray-500 group-hover:text-purple-400 flex-shrink-0 ml-2" />
                     </button>
-                    <p className="text-xs text-text-secondary mt-1">{t.ttsSystemInstructionDesc}</p>
+                    <p className="text-xs text-gray-400 mt-1">{t.ttsSystemInstructionDesc}</p>
                 </div>
               </div>
 
             </fieldset>
           </div>
 
-          <div className="p-4 border-t border-border bg-surface-hover/80 flex flex-col sm:flex-row justify-between items-center space-y-3 sm:space-y-0">
-            <button onClick={handleResetDefaults} disabled={areButtonsDisabled} type="button" className="px-4 py-2 text-xs font-bold text-blue-400 hover:text-white transition-colors disabled:opacity-60">{t.resetDefaults}</button>
+          <div className="p-4 border-t border-[var(--aurora-border)] bg-[rgba(13,15,24,0.5)] flex flex-col sm:flex-row justify-between items-center space-y-3 sm:space-y-0">
+            <button onClick={handleResetDefaults} disabled={areButtonsDisabled} type="button" className="px-4 py-2 text-xs font-medium text-blue-400 hover:text-white transition-colors disabled:opacity-60">{t.resetDefaults}</button>
             <div className="flex space-x-3 w-full sm:w-auto">
-              <button onClick={handleClose} disabled={areButtonsDisabled} type="button" className="flex-1 sm:flex-none px-5 py-2.5 text-sm font-bold text-text-secondary bg-white/5 rounded-xl hover:bg-white/10 transition-colors disabled:opacity-60">{t.cancel}</button>
-              <button onClick={handleApplySettings} disabled={areButtonsDisabled} type="button" className="flex-1 sm:flex-none px-6 py-2.5 text-sm font-bold text-text-onAccent bg-primary rounded-xl hover:shadow-primary-glow transition-all disabled:opacity-60">{t.applyTtsSettings}</button>
+              <button onClick={handleClose} disabled={areButtonsDisabled} type="button" className="flex-1 sm:flex-none px-4 py-2 text-sm font-medium text-gray-300 bg-white/5 rounded-md hover:bg-white/10 transition-colors disabled:opacity-60">{t.cancel}</button>
+              <button onClick={handleApplySettings} disabled={areButtonsDisabled} type="button" className="flex-1 sm:flex-none px-6 py-2 text-sm font-medium text-white bg-[var(--aurora-accent-primary)] rounded-md hover:shadow-[0_0_12px_2px_rgba(90,98,245,0.6)] transition-all disabled:opacity-60">{t.applyTtsSettings}</button>
             </div>
           </div>
         </div>

@@ -37,7 +37,7 @@ const DropdownMenuItem: React.FC<{
     iconClassName?: string;
     disabled?: boolean;
 }> = memo(({ onClick, icon: Icon, label, hoverGlowClassName, className, iconClassName, disabled = false }) => (
-    <button role="menuitem" disabled={disabled} title={label} aria-label={label} className={`w-auto p-2 text-sm flex items-center justify-center rounded-md transition-all ${ disabled ? 'text-text-secondary opacity-50 cursor-not-allowed' : `text-text-secondary hover:text-text-primary ${hoverGlowClassName || 'hover:bg-surface-hover'} ${className || ''}`}`} onMouseDown={() => { if (!disabled) onClick(); }} onTouchStart={() => { if (!disabled) onClick(); }} onClick={(e) => { e.preventDefault(); }}>
+    <button role="menuitem" disabled={disabled} title={label} aria-label={label} className={`w-auto p-2 text-sm flex items-center justify-center rounded-md transition-all ${ disabled ? 'text-gray-500 cursor-not-allowed' : `text-[var(--aurora-text-secondary)] hover:text-[var(--aurora-text-primary)] ${hoverGlowClassName || 'hover:bg-white/10'} ${className || ''}`}`} onMouseDown={() => { if (!disabled) onClick(); }} onTouchStart={() => { if (!disabled) onClick(); }} onClick={(e) => { e.preventDefault(); }}>
       <Icon className={`w-5 h-5 ${disabled ? 'text-gray-500' : (iconClassName || '')}`} />
     </button>
 ));
@@ -197,11 +197,11 @@ const MessageActions: React.FC<MessageActionsProps> = memo(({
 
     return (
         <>
-            <button ref={optionsButtonRef} id={`options-menu-button-${message.id}`} onClick={handleOptionsClick} title="Options" aria-haspopup="true" aria-expanded={isOptionsMenuOpen} className={`p-1.5 text-text-secondary rounded-md bg-black/20 transition-shadow focus:outline-none focus:ring-2 ring-primary hover:text-text-primary hover:shadow-[0_0_8px_1px_rgba(255,255,255,0.2)]`}><EllipsisVerticalIcon className="w-4 h-4" /></button>
+            <button ref={optionsButtonRef} id={`options-menu-button-${message.id}`} onClick={handleOptionsClick} title="Options" aria-haspopup="true" aria-expanded={isOptionsMenuOpen} className={`p-1.5 text-gray-300 rounded-md bg-black bg-opacity-20 transition-shadow focus:outline-none focus:ring-2 ring-[var(--aurora-accent-primary)] hover:text-white hover:shadow-[0_0_8px_1px_rgba(255,255,255,0.2)]`}><EllipsisVerticalIcon className="w-4 h-4" /></button>
             {isOptionsMenuOpen && createPortal(
                 <div 
                     ref={dropdownRef} 
-                    className="bg-surface border border-border text-text-primary w-auto max-w-[90vw] rounded-md shadow-lg p-1 flex space-x-1 focus:outline-none"
+                    className="aurora-panel w-auto max-w-[90vw] rounded-md shadow-lg p-1 flex space-x-1 focus:outline-none"
                     style={menuStyle}
                     role="menu" 
                     aria-orientation="horizontal" 

@@ -79,19 +79,19 @@ const SafetySettingsModal: React.FC<SafetySettingsModalProps> = memo(({ isOpen, 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/70 z-50 flex justify-center items-center p-4 backdrop-blur-md transition-opacity duration-300" onClick={onClose} role="dialog" aria-modal="true" aria-labelledby="safety-modal-title">
-      <div className="bg-surface border border-border p-0 rounded-3xl shadow-aurora-lg w-full sm:max-w-md max-h-[90vh] flex flex-col text-text-primary relative overflow-hidden animate-modal-open" onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 bg-black/60 z-50 flex justify-center items-center p-4 backdrop-blur-md" onClick={onClose}>
+      <div className="aurora-panel p-0 rounded-lg shadow-2xl w-full sm:max-w-md max-h-[90vh] flex flex-col text-gray-200 relative overflow-hidden" onClick={(e) => e.stopPropagation()}>
         
         {/* Header */}
-        <div className="p-5 flex justify-between items-center bg-surface-hover/50 border-b border-border">
-            <h2 id="safety-modal-title" className="text-xl font-bold text-text-primary flex items-center tracking-tight">
-                <ShieldCheckIcon className="w-5 h-5 mr-3 text-red-500" />
+        <div className="p-5 flex justify-between items-center bg-[rgba(13,15,24,0.3)] border-b border-[var(--aurora-border)]">
+            <h2 className="text-xl font-semibold text-gray-100 flex items-center">
+                <ShieldCheckIcon className="w-5 h-5 mr-3 text-red-400" />
                 {t.runSafetySettings}
             </h2>
             <button
                 onClick={onClose}
                 disabled={areButtonsDisabled}
-                className="text-text-secondary p-2 rounded-full hover:bg-surface-active hover:text-text-primary transition-colors disabled:opacity-60"
+                className="text-gray-400 p-1.5 rounded-full hover:bg-white/10 hover:text-white transition-colors disabled:opacity-60"
                 aria-label={t.close}
             >
                 <CloseIcon className="w-6 h-6" />
@@ -99,22 +99,22 @@ const SafetySettingsModal: React.FC<SafetySettingsModalProps> = memo(({ isOpen, 
         </div>
 
         {/* Content */}
-        <div className="flex-grow overflow-y-auto p-6 space-y-6 custom-scrollbar">
-            <p className="text-sm text-text-secondary leading-relaxed">
+        <div className="flex-grow overflow-y-auto p-5 space-y-4">
+            <p className="text-sm text-gray-400 mb-2">
                 {t.safetySettingsDesc}
             </p>
 
-            <div className="space-y-4">
+            <div className="space-y-3">
                 {allCategories.map(category => {
                     const currentThreshold = localSettingsMap[category] || 'OFF';
                     const sliderValue = sliderLevels.indexOf(currentThreshold);
                     return (
-                    <div key={category} className="relative p-4 rounded-r-xl rounded-l-md border border-border border-l-4 border-l-red-500 bg-gradient-to-r from-red-500/5 to-transparent flex flex-col gap-3 group transition-all hover:bg-black/20">
-                        <div className="flex justify-between items-center">
-                            <label htmlFor={`safety-slider-${category}`} className="text-sm font-bold text-text-primary group-hover:text-red-400 transition-colors">
+                    <div key={category} className="relative p-4 rounded-r-xl rounded-l-md border border-white/10 border-l-4 border-l-red-500 bg-gradient-to-r from-red-500/5 to-transparent">
+                        <div className="flex justify-between items-center mb-3">
+                            <label htmlFor={`safety-slider-${category}`} className="text-sm font-semibold text-gray-200">
                                 {HARM_CATEGORY_LABELS[category]}
                             </label>
-                            <span className="text-[10px] font-bold text-red-300 bg-red-500/10 px-2 py-1 rounded border border-red-500/20 uppercase tracking-widest">
+                            <span className="text-xs font-bold text-red-300 bg-red-500/10 px-2 py-1 rounded border border-red-500/20">
                                 {sliderLabels[currentThreshold]}
                             </span>
                         </div>
@@ -127,36 +127,34 @@ const SafetySettingsModal: React.FC<SafetySettingsModalProps> = memo(({ isOpen, 
                             value={sliderValue}
                             onChange={(e) => handleSliderChange(category, parseInt(e.target.value, 10))}
                             disabled={areButtonsDisabled}
-                            className="w-full h-1.5 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-red-500 hover:accent-red-400 transition-all"
+                            className="w-full h-1.5 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-red-500"
                         />
                     </div>
                     );
                 })}
             </div>
             
-            <div className="bg-red-950/10 p-3 rounded-lg border border-red-500/20">
-                <p className="text-[10px] text-red-400/80 italic text-center">
-                    {t.safetyTerms}
-                </p>
-            </div>
+            <p className="text-[10px] text-gray-500 mt-2">
+                {t.safetyTerms}
+            </p>
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-border bg-surface-hover/50 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div className="p-4 border-t border-[var(--aurora-border)] bg-[rgba(13,15,24,0.5)] flex flex-col sm:flex-row justify-between items-center space-y-3 sm:space-y-0">
             <button
                 onClick={handleResetDefaults}
                 type="button"
                 disabled={areButtonsDisabled}
-                className="px-4 py-2 text-xs font-bold text-blue-400 hover:text-blue-300 transition-colors disabled:opacity-60"
+                className="px-4 py-2 text-xs font-medium text-blue-400 hover:text-white transition-colors disabled:opacity-60"
             >
                 {t.resetDefaults}
             </button>
-            <div className="flex gap-3 w-full sm:w-auto">
+            <div className="flex space-x-3 w-full sm:w-auto">
                 <button
                     onClick={onClose}
                     type="button"
                     disabled={areButtonsDisabled}
-                    className="flex-1 sm:flex-none px-6 py-2.5 text-sm font-bold text-text-secondary bg-surface-hover rounded-xl hover:bg-surface-active transition-all disabled:opacity-60 border border-border"
+                    className="flex-1 sm:flex-none px-4 py-2 text-sm font-medium text-gray-300 bg-white/5 rounded-md hover:bg-white/10 transition-colors disabled:opacity-60"
                 >
                     {t.cancel}
                 </button>
@@ -164,7 +162,7 @@ const SafetySettingsModal: React.FC<SafetySettingsModalProps> = memo(({ isOpen, 
                     onClick={handleSubmit}
                     type="button"
                     disabled={areButtonsDisabled}
-                    className="flex-1 sm:flex-none px-8 py-2.5 text-sm font-bold text-white bg-red-600 rounded-xl hover:shadow-[0_0_15px_rgba(239,68,68,0.4)] transition-all disabled:opacity-60"
+                    className="flex-1 sm:flex-none px-6 py-2 text-sm font-medium text-white bg-[var(--aurora-accent-primary)] rounded-md hover:shadow-[0_0_12px_2px_rgba(90,98,245,0.6)] transition-all disabled:opacity-60"
                 >
                     {t.apply}
                 </button>

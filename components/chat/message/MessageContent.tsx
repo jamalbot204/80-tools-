@@ -1,8 +1,9 @@
+
 import React, { memo, useState, useEffect, useRef, Suspense, useMemo } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
-import Mark from 'mark.js';
+import Mark from 'mark.js/dist/mark.es6.js';
 import { ChatMessage } from '../../../types.ts';
 import { useEditorUI } from '../../../store/ui/useEditorUI.ts';
 import { useGlobalUiStore } from '../../../store/useGlobalUiStore.ts';
@@ -74,7 +75,7 @@ const markdownRenderers = {
         const isMermaid = lang.toLowerCase() === 'mermaid';
 
         return !inline && match ? (
-            <div className="relative group/codeblock my-2 rounded-md shadow border border-border bg-code-bg">
+            <div className="relative group/codeblock my-2 rounded-md shadow border border-[var(--aurora-border)] bg-[var(--aurora-code-bg)]">
                 <div className="sticky top-0 z-10 flex justify-between items-center px-4 py-1.5 bg-black/40 backdrop-blur-md rounded-t-md border-b border-white/5">
                   <span className="text-xs text-gray-300 font-mono">{lang}</span>
                   <div className="flex items-center space-x-2">
@@ -101,7 +102,7 @@ const markdownRenderers = {
             </div>
         ) : (
             // This styling ensures the "Purple Glowing" effect for inline code/tags
-            <code className="bg-surface text-secondary rounded font-mono border border-border px-1 py-0.5 break-all whitespace-pre-wrap" {...props}>{children}</code>
+            <code className="bg-[var(--aurora-surface)] text-[var(--aurora-accent-secondary)] rounded font-mono border border-[var(--aurora-border)] px-1 py-0.5 break-all whitespace-pre-wrap" {...props}>{children}</code>
         );
     },
     // Override container elements to inject text processing logic

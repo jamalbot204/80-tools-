@@ -1,4 +1,3 @@
-
 import React, { memo, useState, Suspense } from 'react';
 import { ToolInvocation } from '../../../types.ts';
 import { ChevronDownIcon, ChevronRightIcon, CheckCircleIcon, XCircleIcon, ArrowDownTrayIcon, ExportBoxIcon } from '../../common/Icons.tsx';
@@ -67,7 +66,7 @@ const PythonExecutionBlock: React.FC<PythonExecutionBlockProps> = memo(({ invoca
           </div>
 
           {isExpanded && (
-            <div className="border-t border-border bg-code-bg">
+            <div className="border-t border-white/5 bg-[#0d1117]">
                 <div className={`${isOutputDocked ? 'border-b border-white/5' : ''}`}>
                     <div className="px-3 py-1 bg-white/5 text-[10px] text-gray-500 uppercase tracking-wider font-bold flex justify-between items-center">
                         <span>Input</span>

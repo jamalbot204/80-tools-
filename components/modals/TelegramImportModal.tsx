@@ -1,4 +1,3 @@
-
 import React, { useState, memo, useCallback, useEffect } from 'react';
 import { useSettingsUI } from '../../store/ui/useSettingsUI.ts';
 import { useChatListStore } from '../../store/useChatListStore.ts';
@@ -88,7 +87,7 @@ const TelegramImportModal: React.FC = memo(() => {
 
     const footerButtons = (
         <>
-            <button onClick={closeTelegramImportModal} className="px-4 py-2 text-sm font-medium text-text-secondary bg-surface-hover rounded hover:bg-surface">{t.cancel}</button>
+            <button onClick={closeTelegramImportModal} className="px-4 py-2 text-sm font-medium text-gray-300 bg-white/5 rounded hover:bg-white/10">{t.cancel}</button>
             <button 
                 onClick={handleImport} 
                 disabled={!userId || !modelId || isProcessing}
@@ -110,10 +109,10 @@ const TelegramImportModal: React.FC = memo(() => {
         >
             <div className="space-y-6">
                 {!importData ? (
-                    <div className="flex flex-col items-center justify-center p-10 border-2 border-dashed border-border rounded-xl bg-surface-hover hover:border-blue-500/50 transition-colors group">
-                        <DocumentIcon className="w-12 h-12 text-text-secondary mb-4 group-hover:text-blue-400 transition-colors" />
-                        <p className="text-sm text-text-secondary text-center mb-6">
-                            Upload the <code className="text-blue-300 bg-blue-500/10 px-1 rounded">result.json</code> file exported from Telegram Desktop.
+                    <div className="flex flex-col items-center justify-center p-10 border-2 border-dashed border-gray-700 rounded-xl bg-black/10 hover:border-blue-500/50 transition-colors group">
+                        <DocumentIcon className="w-12 h-12 text-gray-600 mb-4 group-hover:text-blue-400 transition-colors" />
+                        <p className="text-sm text-gray-400 text-center mb-6">
+                            Upload the <code className="text-blue-300 bg-blue-900/20 px-1 rounded">result.json</code> file exported from Telegram Desktop.
                         </p>
                         <label className="cursor-pointer px-6 py-2.5 bg-blue-600/80 text-white rounded-lg font-bold hover:bg-blue-500 transition-all shadow-lg shadow-blue-900/20">
                             Select JSON File
@@ -122,14 +121,14 @@ const TelegramImportModal: React.FC = memo(() => {
                     </div>
                 ) : (
                     <div className="space-y-4">
-                        <div className="p-3 rounded-lg bg-blue-500/10 border border-blue-500/20">
+                        <div className="p-3 rounded-lg bg-blue-900/10 border border-blue-500/20">
                             <p className="text-xs text-blue-300 font-bold uppercase tracking-wider mb-1">Detected Chat</p>
-                            <p className="text-sm text-text-primary font-medium">{importData.name} ({importData.messages.length} messages)</p>
+                            <p className="text-sm text-white font-medium">{importData.name} ({importData.messages.length} messages)</p>
                         </div>
 
                         <div className="space-y-4">
                             <div>
-                                <label className="block text-xs font-bold text-text-secondary uppercase tracking-widest mb-3 flex items-center">
+                                <label className="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center">
                                     <UserIcon className="w-3.5 h-3.5 mr-2 text-blue-400" />
                                     Who are YOU in this chat?
                                 </label>
@@ -138,7 +137,7 @@ const TelegramImportModal: React.FC = memo(() => {
                                         <button 
                                             key={p.id}
                                             onClick={() => setUserId(p.id)}
-                                            className={`flex items-center justify-between p-3 rounded-lg border transition-all ${userId === p.id ? 'bg-blue-600/20 border-blue-500 text-blue-400 shadow-md' : 'bg-surface-hover border-border text-text-secondary hover:bg-surface'}`}
+                                            className={`flex items-center justify-between p-3 rounded-lg border transition-all ${userId === p.id ? 'bg-blue-600/20 border-blue-500 text-blue-100 shadow-md' : 'bg-white/5 border-white/5 text-gray-400 hover:bg-white/10'}`}
                                         >
                                             <span className="text-sm font-medium">{p.name}</span>
                                             <span className="text-[10px] opacity-60">{p.count} msgs</span>
@@ -148,7 +147,7 @@ const TelegramImportModal: React.FC = memo(() => {
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold text-text-secondary uppercase tracking-widest mb-3 flex items-center">
+                                <label className="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center">
                                     <SparklesIcon className="w-3.5 h-3.5 mr-2 text-purple-400" />
                                     Who is the AI (Model)?
                                 </label>
@@ -158,7 +157,7 @@ const TelegramImportModal: React.FC = memo(() => {
                                             key={p.id}
                                             onClick={() => setModelId(p.id)}
                                             disabled={p.id === userId}
-                                            className={`flex items-center justify-between p-3 rounded-lg border transition-all ${modelId === p.id ? 'bg-purple-600/20 border-purple-500 text-purple-400 shadow-md' : 'bg-surface-hover border-border text-text-secondary hover:bg-surface'} ${p.id === userId ? 'opacity-30 cursor-not-allowed' : ''}`}
+                                            className={`flex items-center justify-between p-3 rounded-lg border transition-all ${modelId === p.id ? 'bg-purple-600/20 border-purple-500 text-purple-100 shadow-md' : 'bg-white/5 border-white/5 text-gray-400 hover:bg-white/10'} ${p.id === userId ? 'opacity-30 cursor-not-allowed' : ''}`}
                                         >
                                             <span className="text-sm font-medium">{p.name}</span>
                                             <span className="text-[10px] opacity-60">{p.count} msgs</span>
@@ -168,7 +167,7 @@ const TelegramImportModal: React.FC = memo(() => {
                             </div>
                         </div>
                         
-                        <p className="text-[10px] text-text-secondary italic mt-4">
+                        <p className="text-[10px] text-gray-500 italic mt-4">
                             * Only text messages from selected participants will be imported. Attachments and media are not supported in this version.
                         </p>
                     </div>

@@ -255,19 +255,19 @@ const SettingsPanel: React.FC = memo(() => {
         <>
             <div className="fixed inset-0 bg-black/60 z-40 flex justify-center items-center p-4 backdrop-blur-md" onClick={closeSettingsPanel}>
                 <div 
-                    className="bg-surface border border-border p-0 rounded-lg shadow-2xl w-full sm:max-w-lg max-h-[90vh] flex flex-col text-text-primary relative overflow-hidden animate-modal-open" 
+                    className="aurora-panel p-0 rounded-lg shadow-2xl w-full sm:max-w-lg max-h-[90vh] flex flex-col text-gray-200 relative overflow-hidden" 
                     onClick={(e) => e.stopPropagation()}
                 >
                     {/* Header */}
-                    <div className="p-5 pb-0 flex justify-between items-center bg-surface-hover/50">
-                        <h2 className="text-xl font-semibold text-text-primary">{t.settings}</h2>
-                        <button onClick={closeSettingsPanel} className="text-text-secondary p-1.5 rounded-full hover:bg-white/10 hover:text-text-primary transition-colors" aria-label={t.close}>
+                    <div className="p-5 pb-0 flex justify-between items-center bg-[rgba(13,15,24,0.3)]">
+                        <h2 className="text-xl font-semibold text-gray-100">{t.settings}</h2>
+                        <button onClick={closeSettingsPanel} className="text-gray-400 p-1.5 rounded-full hover:bg-white/10 hover:text-white transition-colors" aria-label={t.close}>
                             <CloseIcon className="w-6 h-6" />
                         </button>
                     </div>
                     
                     {/* Tabs Navigation */}
-                    <div className="flex border-b border-border px-5 bg-surface-hover/50">
+                    <div className="flex border-b border-[var(--aurora-border)] px-5 bg-[rgba(13,15,24,0.3)]">
                         {[
                             { id: 'general', label: 'General', icon: CogIcon },
                             { id: 'tools', label: 'Tools & Context', icon: LinkIcon },
@@ -277,8 +277,8 @@ const SettingsPanel: React.FC = memo(() => {
                                 key={tab.id}
                                 className={`flex-1 pb-3 text-sm font-medium border-b-2 flex items-center justify-center transition-colors duration-200 ${
                                     activeTab === tab.id 
-                                    ? 'border-primary text-primary' 
-                                    : 'border-transparent text-text-secondary hover:text-text-primary'
+                                    ? 'border-[var(--aurora-accent-primary)] text-[var(--aurora-accent-primary)]' 
+                                    : 'border-transparent text-gray-400 hover:text-gray-200'
                                 }`}
                                 onClick={() => setActiveTab(tab.id as SettingsTab)}
                             >
@@ -339,9 +339,9 @@ const SettingsPanel: React.FC = memo(() => {
                     </div>
 
                     {/* Fixed Footer */}
-                    <div className="p-4 border-t border-border bg-surface-hover/80 flex flex-col sm:flex-row justify-between items-center space-y-3 sm:space-y-0">
+                    <div className="p-4 border-t border-[var(--aurora-border)] bg-[rgba(13,15,24,0.5)] flex flex-col sm:flex-row justify-between items-center space-y-3 sm:space-y-0">
                         <div className="flex space-x-2">
-                            <button onClick={resetToDefaults} className="px-3 py-2 text-xs font-medium text-text-secondary hover:text-text-primary transition-colors flex items-center">
+                            <button onClick={resetToDefaults} className="px-3 py-2 text-xs font-medium text-gray-400 hover:text-white transition-colors flex items-center">
                                 <ArrowPathIcon className="w-3.5 h-3.5 mr-1" />
                                 {t.resetDefaults}
                             </button>
@@ -349,7 +349,7 @@ const SettingsPanel: React.FC = memo(() => {
                                 {t.makeGlobalDefaults}
                             </button>
                         </div>
-                        <button onClick={handleSubmit} className="w-full sm:w-auto px-6 py-2 text-sm font-bold text-text-onAccent bg-primary rounded-md shadow-lg hover:shadow-[0_0_15px_rgba(90,98,245,0.5)] transition-all transform hover:scale-105 flex items-center justify-center">
+                        <button onClick={handleSubmit} className="w-full sm:w-auto px-6 py-2 text-sm font-bold text-white bg-[var(--aurora-accent-primary)] rounded-md shadow-lg hover:shadow-[0_0_15px_rgba(90,98,245,0.5)] transition-all transform hover:scale-105 flex items-center justify-center">
                             <CheckIcon className="w-4 h-4 mr-2" />
                             {t.applySettings}
                         </button>

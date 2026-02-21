@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect, useCallback, memo, useMemo } from 'react';
 import { useSettingsUI } from '../../store/ui/useSettingsUI.ts';
 import { useActiveChatStore } from '../../store/useActiveChatStore.ts';
@@ -38,8 +39,6 @@ const ActiveMemoryModal: React.FC<ActiveMemoryModalProps> = memo(({ onJumpToMess
     // New State for Manual Instruction
     const [manualInstruction, setManualInstruction] = useState('');
     const [isExecutingManual, setIsExecutingManual] = useState(false);
-
-    const inputClasses = "bg-input-bg border border-border text-text-primary rounded-input focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-text-secondary/50";
 
     // Initial Load
     useEffect(() => {
@@ -191,7 +190,7 @@ const ActiveMemoryModal: React.FC<ActiveMemoryModalProps> = memo(({ onJumpToMess
     }, [currentChatSession, saveSessionSettings, showToast, closeActiveMemoryModal, onJumpToMessage]);
 
     const footerButtons = (
-        <button onClick={closeActiveMemoryModal} className="px-5 py-2.5 text-sm font-bold text-text-secondary bg-surface-hover rounded-xl hover:bg-surface-active transition-colors">{t.close}</button>
+        <button onClick={closeActiveMemoryModal} className="px-4 py-2 text-sm font-medium text-gray-300 bg-white/5 rounded hover:bg-white/10">{t.close}</button>
     );
 
     const formatJson = () => {
@@ -220,15 +219,15 @@ const ActiveMemoryModal: React.FC<ActiveMemoryModalProps> = memo(({ onJumpToMess
             maxWidth="sm:max-w-3xl"
         >
             {/* Tabs */}
-            <div className="flex border-b border-border mb-4">
+            <div className="flex border-b border-white/10 mb-4">
                 <button 
-                    className={`flex-1 py-2 text-sm font-bold text-center transition-colors ${activeTab === 'current' ? 'text-cyan-400 border-b-2 border-cyan-400' : 'text-text-secondary hover:text-text-primary'}`}
+                    className={`flex-1 py-2 text-sm font-medium text-center transition-colors ${activeTab === 'current' ? 'text-cyan-400 border-b-2 border-cyan-400' : 'text-gray-400 hover:text-white'}`}
                     onClick={() => setActiveTab('current')}
                 >
                     Current State
                 </button>
                 <button 
-                    className={`flex-1 py-2 text-sm font-bold text-center transition-colors ${activeTab === 'history' ? 'text-cyan-400 border-b-2 border-cyan-400' : 'text-text-secondary hover:text-text-primary'}`}
+                    className={`flex-1 py-2 text-sm font-medium text-center transition-colors ${activeTab === 'history' ? 'text-cyan-400 border-b-2 border-cyan-400' : 'text-gray-400 hover:text-white'}`}
                     onClick={() => setActiveTab('history')}
                 >
                     History Log ({snapshots.length})
@@ -239,10 +238,10 @@ const ActiveMemoryModal: React.FC<ActiveMemoryModalProps> = memo(({ onJumpToMess
                 <div className="space-y-5 animate-fade-in-right">
                     {/* Header Switches */}
                     <div className="flex flex-col gap-3">
-                        <div className="flex items-center justify-between bg-surface-hover p-3 rounded-xl border border-border">
+                        <div className="flex items-center justify-between bg-black/20 p-3 rounded-lg border border-white/5">
                             <div className="flex flex-col">
-                                <span className="text-sm font-bold text-text-primary">Enable User Profile (Auto-Update)</span>
-                                <span className="text-xs text-text-secondary">Allows AI to Read AND Write to the profile (JSON).</span>
+                                <span className="text-sm font-bold text-gray-200">Enable User Profile (Auto-Update)</span>
+                                <span className="text-xs text-gray-400">Allows AI to Read AND Write to the profile (JSON).</span>
                             </div>
                             <input
                                 type="checkbox"
@@ -252,17 +251,17 @@ const ActiveMemoryModal: React.FC<ActiveMemoryModalProps> = memo(({ onJumpToMess
                                     setIsEnabled(val); 
                                     autoSaveSettings({ isMemoryBoxEnabled: val });
                                 }}
-                                className="h-5 w-5 text-cyan-500 bg-input-bg border-border rounded focus:ring-cyan-500 cursor-pointer"
+                                className="h-5 w-5 text-cyan-500 bg-black/30 border-white/20 rounded focus:ring-cyan-500 cursor-pointer"
                             />
                         </div>
 
-                        <div className={`flex items-center justify-between bg-surface-hover p-3 rounded-xl border border-border transition-opacity ${isEnabled ? 'opacity-50 pointer-events-none' : ''}`}>
+                        <div className={`flex items-center justify-between bg-black/20 p-3 rounded-lg border border-white/5 transition-opacity ${isEnabled ? 'opacity-50 pointer-events-none' : ''}`}>
                             <div className="flex flex-col">
                                 <div className="flex items-center">
                                     <EyeIcon className="w-3.5 h-3.5 mr-2 text-cyan-300" />
-                                    <span className="text-sm font-bold text-text-primary">Read Only Mode</span>
+                                    <span className="text-sm font-bold text-gray-200">Read Only Mode</span>
                                 </div>
-                                <span className="text-xs text-text-secondary">Allows AI to Read profile, but prevents modifying it.</span>
+                                <span className="text-xs text-gray-400">Allows AI to Read profile, but prevents modifying it.</span>
                             </div>
                             <input
                                 type="checkbox"
@@ -273,13 +272,13 @@ const ActiveMemoryModal: React.FC<ActiveMemoryModalProps> = memo(({ onJumpToMess
                                     autoSaveSettings({ isMemoryReadOnly: val });
                                 }}
                                 disabled={isEnabled}
-                                className="h-5 w-5 text-cyan-500 bg-input-bg border-border rounded focus:ring-cyan-500 cursor-pointer"
+                                className="h-5 w-5 text-cyan-500 bg-black/30 border-white/20 rounded focus:ring-cyan-500 cursor-pointer"
                             />
                         </div>
                     </div>
 
                     {/* Manual Instruction Trigger */}
-                    <div className={`relative p-3 rounded-xl border border-cyan-500/20 bg-cyan-900/10 ${!isEnabled && !isReadOnly ? 'opacity-50 pointer-events-none' : ''}`}>
+                    <div className={`relative p-3 rounded-lg border border-cyan-500/20 bg-cyan-900/10 ${!isEnabled && !isReadOnly ? 'opacity-50 pointer-events-none' : ''}`}>
                         <label className="block text-xs font-bold text-cyan-300 mb-1 uppercase tracking-wider flex items-center">
                             <PencilIcon className="w-3 h-3 mr-1.5" />
                             Profile Updater (Manual Trigger)
@@ -289,12 +288,12 @@ const ActiveMemoryModal: React.FC<ActiveMemoryModalProps> = memo(({ onJumpToMess
                                 value={manualInstruction}
                                 onChange={(e) => setManualInstruction(e.target.value)}
                                 placeholder="e.g., Update Profile: Add 'Coding' to active_projects list."
-                                className={`flex-grow p-2 text-sm ${inputClasses} border-cyan-500/20 focus:border-cyan-500/50 resize-none h-16`}
+                                className="flex-grow p-2 text-sm bg-black/40 border border-white/10 rounded focus:border-cyan-500/50 resize-none h-16"
                             />
                             <button
                                 onClick={handleExecuteManualInstruction}
                                 disabled={isExecutingManual || !manualInstruction.trim()}
-                                className="px-3 py-1 text-xs font-bold text-white bg-cyan-600/80 rounded-xl hover:bg-cyan-500 transition-colors disabled:opacity-50 flex items-center justify-center min-w-[80px] shadow-lg"
+                                className="px-3 py-1 text-xs font-bold text-white bg-cyan-600/80 rounded hover:bg-cyan-500 transition-colors disabled:opacity-50 flex items-center justify-center min-w-[80px]"
                             >
                                 {isExecutingManual ? <ArrowPathIcon className="w-4 h-4 animate-spin" /> : "Execute"}
                             </button>
@@ -315,14 +314,14 @@ const ActiveMemoryModal: React.FC<ActiveMemoryModalProps> = memo(({ onJumpToMess
                                     setSelectedModel(val);
                                     autoSaveSettings({ activeMemoryModel: val });
                                 }}
-                                className={`w-full p-2.5 ${inputClasses} text-sm border-cyan-500/30 focus:border-cyan-500`}
+                                className="w-full p-2.5 aurora-select text-sm border-cyan-500/30 focus:border-cyan-500 rounded-md"
                                 disabled={!isEnabled}
                             >
                                 {MODEL_DEFINITIONS.map(m => (
-                                    <option key={m.id} value={m.id} className="bg-surface">{m.name}</option>
+                                    <option key={m.id} value={m.id}>{m.name}</option>
                                 ))}
                                  {!MODEL_DEFINITIONS.find(m => m.id === selectedModel) && (
-                                     <option value={selectedModel} className="bg-surface">{selectedModel}</option>
+                                     <option value={selectedModel}>{selectedModel}</option>
                                  )}
                             </select>
                          </div>
@@ -331,25 +330,25 @@ const ActiveMemoryModal: React.FC<ActiveMemoryModalProps> = memo(({ onJumpToMess
                     {/* The Box */}
                     <div className="flex flex-col h-[300px]">
                         <div className="flex justify-between items-center mb-1">
-                            <label className="text-xs font-bold text-text-secondary uppercase tracking-wider">User Profile (JSON)</label>
+                            <label className="text-xs font-bold text-gray-300 uppercase tracking-wider">User Profile (JSON)</label>
                             <div className="flex items-center space-x-2">
                                 {isUpdatingMemory && <span className="text-xs text-cyan-400 animate-pulse flex items-center"><ArrowPathIcon className="w-3 h-3 mr-1 animate-spin"/> Updating...</span>}
-                                {!isUpdatingMemory && lastUpdateTimestamp && <span className="text-[10px] text-text-secondary">Updated: {lastUpdateTimestamp.toLocaleTimeString()}</span>}
-                                <button onClick={formatJson} className="text-[10px] text-text-secondary hover:text-text-primary bg-surface-active px-2 py-1 rounded">Format JSON</button>
+                                {!isUpdatingMemory && lastUpdateTimestamp && <span className="text-[10px] text-gray-500">Updated: {lastUpdateTimestamp.toLocaleTimeString()}</span>}
+                                <button onClick={formatJson} className="text-[10px] text-gray-400 hover:text-white bg-white/5 px-2 py-1 rounded">Format JSON</button>
                                 <button onClick={handleClear} className="text-[10px] text-red-400 hover:text-red-300 bg-red-500/10 px-2 py-1 rounded" title="Reset Profile"><TrashIcon className="w-3 h-3"/></button>
                             </div>
                         </div>
                         <textarea
                             value={memoryContent}
                             onChange={(e) => { setMemoryContent(e.target.value); setHasUnsavedChanges(true); }}
-                            className={`flex-grow w-full p-3 bg-input-bg text-green-400 font-mono text-xs border border-border rounded-xl focus:border-cyan-500 resize-none leading-relaxed`}
+                            className="flex-grow w-full p-3 bg-[#0d1117] text-green-400 font-mono text-xs border border-white/10 rounded-md focus:border-cyan-500 resize-none leading-relaxed"
                             spellCheck={false}
                         />
                         {/* UPDATE SNAPSHOT BUTTON */}
                         <div className="mt-2 flex justify-end">
                              <button 
                                 onClick={handleSaveContent}
-                                className="flex items-center px-3 py-1.5 text-xs font-bold text-cyan-100 bg-cyan-900/40 border border-cyan-500/30 rounded-xl hover:bg-cyan-900/60 hover:text-white hover:border-cyan-400 transition-all shadow-lg"
+                                className="flex items-center px-3 py-1.5 text-xs font-bold text-cyan-100 bg-cyan-900/40 border border-cyan-500/30 rounded hover:bg-cyan-900/60 hover:text-white hover:border-cyan-400 transition-all"
                                 title="Saves current content as a new History Snapshot and marks it in the chat."
                              >
                                 <SaveDiskIcon className="w-3.5 h-3.5 mr-1.5" />
@@ -363,7 +362,7 @@ const ActiveMemoryModal: React.FC<ActiveMemoryModalProps> = memo(({ onJumpToMess
             {activeTab === 'history' && (
                 <div className="space-y-3 h-[600px] overflow-y-auto pr-1 custom-scrollbar animate-fade-in-right">
                     {snapshots.length === 0 && (
-                        <p className="text-center text-text-secondary py-10 italic">No history available yet.</p>
+                        <p className="text-center text-gray-500 py-10 italic">No history available yet.</p>
                     )}
                     {snapshots.map((snap) => (
                         <SnapshotCard 
@@ -380,7 +379,7 @@ const ActiveMemoryModal: React.FC<ActiveMemoryModalProps> = memo(({ onJumpToMess
     );
 });
 
-// SnapshotCard component uses regular surface classes
+// Inner component for Snapshot Item
 const SnapshotCard: React.FC<{ 
     snapshot: MemorySnapshot; 
     onRestore: (s: MemorySnapshot) => void; 
@@ -394,12 +393,12 @@ const SnapshotCard: React.FC<{
     let title = "AI Update";
 
     if (snapshot.source === 'manual_trigger') {
-        Icon = BrainIcon;
+        Icon = BrainIcon; // or generic tool icon
         iconClass = "text-cyan-400";
         title = "Profile Manager Trigger";
     } else if (snapshot.source === 'direct_edit') {
         Icon = PencilIcon;
-        iconClass = "text-text-secondary";
+        iconClass = "text-gray-400";
         title = "Direct Edit";
     } else if (snapshot.source === 'restore') {
         Icon = ArrowUturnLeftIcon;
@@ -410,21 +409,21 @@ const SnapshotCard: React.FC<{
     const isActive = snapshot.relatedMessageId === currentAnchorId;
 
     return (
-        <div className={`border rounded-xl p-3 transition-colors ${isActive ? 'bg-cyan-900/20 border-cyan-500/50 shadow-[0_0_10px_rgba(6,182,212,0.1)]' : 'bg-surface-hover border-border hover:bg-surface'}`}>
+        <div className={`border rounded-lg p-3 transition-colors ${isActive ? 'bg-cyan-900/20 border-cyan-500/50 shadow-[0_0_10px_rgba(6,182,212,0.1)]' : 'bg-black/20 border-white/5 hover:bg-black/30'}`}>
             <div className="flex justify-between items-start">
                 <div className="flex items-start gap-3 flex-1 min-w-0">
-                    <div className={`p-2 rounded-full bg-surface ${iconClass} ${isActive ? 'animate-pulse' : ''}`}>
+                    <div className={`p-2 rounded-full bg-white/5 ${iconClass} ${isActive ? 'animate-pulse' : ''}`}>
                         <Icon className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                            <span className={`text-sm font-bold ${isActive ? 'text-cyan-300' : 'text-text-primary'}`}>{title} {isActive && "(Active)"}</span>
-                            <span className="text-[10px] text-text-secondary flex items-center">
+                            <span className={`text-sm font-bold ${isActive ? 'text-cyan-300' : 'text-gray-300'}`}>{title} {isActive && "(Active)"}</span>
+                            <span className="text-[10px] text-gray-500 flex items-center">
                                 <ClockIcon className="w-3 h-3 mr-1" />
                                 {new Date(snapshot.timestamp).toLocaleString()}
                             </span>
                         </div>
-                        <p className="text-xs text-text-secondary mt-1 truncate" title={snapshot.triggerText}>
+                        <p className="text-xs text-gray-400 mt-1 truncate" title={snapshot.triggerText}>
                             {snapshot.triggerText || "No description"}
                         </p>
                     </div>
@@ -433,7 +432,7 @@ const SnapshotCard: React.FC<{
                 <div className="flex items-center gap-1">
                     <button 
                         onClick={() => setIsExpanded(!isExpanded)}
-                        className="p-1.5 text-text-secondary hover:text-text-primary bg-surface rounded-lg hover:bg-surface-active" 
+                        className="p-1.5 text-gray-400 hover:text-white bg-white/5 rounded hover:bg-white/10" 
                         title="View Content"
                     >
                         <EyeIcon className="w-4 h-4" />
@@ -441,7 +440,7 @@ const SnapshotCard: React.FC<{
                     {snapshot.relatedMessageId && onJump && (
                         <button 
                             onClick={() => onJump(snapshot.relatedMessageId!)}
-                            className="p-1.5 text-text-secondary hover:text-blue-300 bg-surface rounded-lg hover:bg-surface-active" 
+                            className="p-1.5 text-gray-400 hover:text-blue-300 bg-white/5 rounded hover:bg-white/10" 
                             title="Jump to Context"
                         >
                             <LocateIcon className="w-4 h-4" />
@@ -453,7 +452,7 @@ const SnapshotCard: React.FC<{
                             onRestore(snapshot);
                         }}
                         disabled={isActive}
-                        className={`p-1.5 rounded-lg hover:bg-surface-active ${isActive ? 'text-gray-600 cursor-not-allowed' : 'text-text-secondary hover:text-green-300 bg-surface'}`}
+                        className={`p-1.5 rounded hover:bg-white/10 ${isActive ? 'text-gray-600 cursor-not-allowed' : 'text-gray-400 hover:text-green-300 bg-white/5'}`}
                         title={isActive ? "Currently Active" : "Restore this version"}
                     >
                         <ArrowUturnLeftIcon className="w-4 h-4" />
@@ -462,8 +461,8 @@ const SnapshotCard: React.FC<{
             </div>
 
             {isExpanded && (
-                <div className="mt-3 pt-2 border-t border-border">
-                    <pre className="text-[10px] font-mono text-green-400/80 bg-black/40 p-2 rounded-lg overflow-x-auto">
+                <div className="mt-3 pt-2 border-t border-white/5">
+                    <pre className="text-[10px] font-mono text-green-400/80 bg-black/40 p-2 rounded overflow-x-auto">
                         {snapshot.content}
                     </pre>
                 </div>

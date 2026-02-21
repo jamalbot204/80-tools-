@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useRef, memo, useCallback } from 'react';
 import { CheckIcon, CloseIcon as CancelIcon, GitHubIcon, LinkIcon } from '../common/Icons.tsx';
 import { useTranslation } from '../../hooks/useTranslation.ts';
@@ -59,18 +58,18 @@ const GitHubImportModal: React.FC<GitHubImportModalProps> = memo(({ isOpen, onCl
       onClick={onClose}
     >
       <div
-        className="bg-surface border border-border text-text-primary p-6 rounded-lg shadow-2xl w-full sm:max-w-lg max-h-[90vh] flex flex-col"
+        className="aurora-panel p-6 rounded-lg shadow-2xl w-full sm:max-w-lg max-h-[90vh] flex flex-col text-gray-200"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-between items-center mb-6">
-          <h2 id="github-import-modal-title" className="text-lg font-semibold flex items-center">
+          <h2 id="github-import-modal-title" className="text-lg font-semibold text-gray-100 flex items-center">
             <GitHubIcon className="w-5 h-5 mr-3" />
             {t.importGithubRepo}
           </h2>
           <button
             onClick={onClose}
             disabled={areButtonsDisabled}
-            className="text-text-secondary p-1 rounded-full transition-shadow hover:text-text-primary hover:bg-surface-hover disabled:opacity-60"
+            className="text-gray-400 p-1 rounded-full transition-shadow hover:text-gray-100 hover:shadow-[0_0_10px_1px_rgba(255,255,255,0.2)] disabled:opacity-60"
             aria-label={t.close}
           >
             <CancelIcon className="w-5 h-5" />
@@ -79,8 +78,8 @@ const GitHubImportModal: React.FC<GitHubImportModalProps> = memo(({ isOpen, onCl
 
         <form onSubmit={handleSubmit}>
             {/* Input Card - Slate */}
-            <div className="relative p-4 mb-6 rounded-r-xl rounded-l-md border border-border border-l-4 border-l-slate-500 bg-gradient-to-r from-slate-500/5 to-transparent">
-                <p className="text-xs text-text-secondary mb-3">
+            <div className="relative p-4 mb-6 rounded-r-xl rounded-l-md border border-white/10 border-l-4 border-l-slate-500 bg-gradient-to-r from-slate-500/5 to-transparent">
+                <p className="text-xs text-gray-400 mb-3">
                     {t.githubRepoDesc}
                 </p>
                 <div className="relative">
@@ -107,7 +106,7 @@ const GitHubImportModal: React.FC<GitHubImportModalProps> = memo(({ isOpen, onCl
               type="button"
               onClick={onClose}
               disabled={areButtonsDisabled}
-              className="px-4 py-2 text-sm font-medium text-text-secondary bg-surface-hover rounded-md transition-shadow hover:bg-surface flex items-center disabled:opacity-60"
+              className="px-4 py-2 text-sm font-medium text-gray-300 bg-white/5 rounded-md transition-shadow hover:shadow-[0_0_12px_2px_rgba(255,255,255,0.2)] flex items-center disabled:opacity-60"
             >
               <CancelIcon className="w-4 h-4 mr-1.5" /> {t.cancel}
             </button>

@@ -7,6 +7,7 @@ export const APP_VERSION = "4.40";
 // Updated MODEL_DEFINITIONS to include newer models from AI Studio screenshots
 // while staying within the Gemini family focus.
 export const MODEL_DEFINITIONS = [
+  { id: 'gemini-3.1-pro-preview', name: 'Gemini 3.1 Pro' },
   { id: 'gemini-3-pro-preview', name: 'Gemini-3-pro-preview' },
   { id: 'gemini-3-flash-preview', name: 'Gemini-3-flash-preview' },
   { id: 'gemini-flash-latest', name: 'Gemini 2.5 Flash' },
@@ -221,6 +222,7 @@ export const MODELS_SUPPORTING_THINKING_BUDGET_UI: string[] = [
 
 // Model IDs that should show the Thinking Level UI (new for Gemini 3)
 export const MODELS_SUPPORTING_THINKING_LEVEL_UI: string[] = [
+  'gemini-3.1-pro-preview',
   'gemini-3-pro-preview',
   'gemini-3-flash-preview'
 ];

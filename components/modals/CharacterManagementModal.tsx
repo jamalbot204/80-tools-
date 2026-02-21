@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, memo, useCallback } from 'react';
 import { useCharacterStore } from '../../store/useCharacterStore.ts';
 import { useSettingsUI } from '../../store/ui/useSettingsUI.ts';
@@ -19,7 +18,6 @@ const CharacterManagementModal: React.FC = memo(() => {
   const [areButtonsDisabled, setAreButtonsDisabled] = useState(true);
 
   const characters = currentChatSession?.aiCharacters || [];
-  const inputClasses = "bg-input-bg border border-border text-text-primary rounded-input focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-text-secondary/50";
 
   useEffect(() => {
     if (isCharacterManagementModalOpen) {
@@ -56,38 +54,38 @@ const CharacterManagementModal: React.FC = memo(() => {
 
   return (
     <div className="fixed inset-0 bg-black/60 z-50 flex justify-center items-center p-4 backdrop-blur-md" onClick={closeCharacterManagementModal}>
-      <div className="bg-surface border border-border text-text-primary p-6 rounded-3xl shadow-aurora-lg w-full sm:max-w-lg max-h-[90vh] flex flex-col animate-modal-open" onClick={(e) => e.stopPropagation()}>
+      <div className="aurora-panel p-6 rounded-lg shadow-2xl w-full sm:max-w-lg max-h-[90vh] flex flex-col text-gray-200" onClick={(e) => e.stopPropagation()}>
         <div className="flex justify-between items-center mb-6 flex-shrink-0">
-          <h2 className="text-xl font-bold flex items-center tracking-tight">
+          <h2 className="text-xl font-semibold flex items-center">
             <UsersIcon className="w-6 h-6 mr-3 text-fuchsia-400" />
             {t.manageCharacters}
           </h2>
-          <button onClick={closeCharacterManagementModal} disabled={areButtonsDisabled} className="p-2 text-text-secondary rounded-full transition-all hover:text-text-primary hover:bg-surface-active disabled:opacity-60" aria-label={t.close}><CloseIcon /></button>
+          <button onClick={closeCharacterManagementModal} disabled={areButtonsDisabled} className="p-1 text-gray-400 rounded-full transition-all hover:text-gray-100 hover:drop-shadow-[0_0_4px_rgba(255,255,255,0.5)] disabled:opacity-60" aria-label={t.close}><CloseIcon /></button>
         </div>
 
         <fieldset disabled={areButtonsDisabled} className="mb-6 space-y-3 overflow-y-auto pr-2 flex-grow min-h-0 custom-scrollbar">
             {characters.length === 0 && (
-                <div className="p-8 text-center border-2 border-dashed border-border rounded-xl">
-                    <p className="text-text-secondary italic">{t.noCharacters}</p>
+                <div className="p-8 text-center border-2 border-dashed border-gray-700 rounded-lg">
+                    <p className="text-gray-400 italic">{t.noCharacters}</p>
                 </div>
             )}
             {characters.map(char => (
-                <div key={char.id} className="relative p-3 rounded-r-xl rounded-l-md border border-border border-l-4 border-l-fuchsia-500 bg-gradient-to-r from-fuchsia-500/5 to-transparent flex justify-between items-center group transition-all hover:bg-surface-hover">
+                <div key={char.id} className="relative p-3 rounded-r-xl rounded-l-md border border-white/10 border-l-4 border-l-fuchsia-500 bg-gradient-to-r from-fuchsia-500/5 to-transparent flex justify-between items-center group transition-all hover:bg-white/5">
                     <div className="min-w-0 pr-2">
-                        <p className="font-bold text-fuchsia-400">{char.name}</p>
-                        <p className="text-xs text-text-secondary truncate" title={char.systemInstruction}>{char.systemInstruction}</p>
+                        <p className="font-semibold text-fuchsia-200">{char.name}</p>
+                        <p className="text-xs text-gray-400 truncate" title={char.systemInstruction}>{char.systemInstruction}</p>
                     </div>
                     <div className="flex space-x-1 flex-shrink-0">
-                        <button onClick={() => openCharacterContextualInfoModal(char)} className="p-1.5 text-text-secondary hover:text-sky-400 bg-surface-active rounded-lg transition-all" title={t.contextualInfoFor}><InfoIcon className="w-4 h-4"/></button>
-                        <button onClick={() => startEdit(char)} className="p-1.5 text-text-secondary hover:text-blue-400 bg-surface-active rounded-lg transition-all" title={t.edit}><PencilIcon className="w-4 h-4"/></button>
-                        <button onClick={() => deleteCharacter(char.id)} className="p-1.5 text-text-secondary hover:text-red-400 bg-surface-active rounded-lg transition-all" title={t.delete}><TrashIcon className="w-4 h-4"/></button>
+                        <button onClick={() => openCharacterContextualInfoModal(char)} className="p-1.5 text-gray-400 hover:text-sky-300 bg-black/20 rounded hover:bg-sky-500/20 transition-all" title={t.contextualInfoFor}><InfoIcon className="w-4 h-4"/></button>
+                        <button onClick={() => startEdit(char)} className="p-1.5 text-gray-400 hover:text-blue-300 bg-black/20 rounded hover:bg-blue-500/20 transition-all" title={t.edit}><PencilIcon className="w-4 h-4"/></button>
+                        <button onClick={() => deleteCharacter(char.id)} className="p-1.5 text-gray-400 hover:text-red-300 bg-black/20 rounded hover:bg-red-500/20 transition-all" title={t.delete}><TrashIcon className="w-4 h-4"/></button>
                     </div>
                 </div>
             ))}
         </fieldset>
         
-        <fieldset disabled={areButtonsDisabled} className="border-t border-border pt-4 flex-shrink-0">
-          <h3 className="text-md font-bold text-text-primary mb-3 flex items-center">
+        <fieldset disabled={areButtonsDisabled} className="border-t border-[var(--aurora-border)] pt-4 flex-shrink-0">
+          <h3 className="text-md font-semibold text-gray-300 mb-3 flex items-center">
              <PencilIcon className="w-4 h-4 mr-2 text-fuchsia-400" />
              {editingCharacter ? t.editCharacter : t.addNewCharacter}
           </h3>
@@ -99,7 +97,7 @@ const CharacterManagementModal: React.FC = memo(() => {
                     placeholder={t.characterName}
                     value={newCharName}
                     onChange={(e) => setNewCharName(e.target.value)}
-                    className={`w-full p-2.5 ${inputClasses} border-fuchsia-500/30 focus:border-fuchsia-500`}
+                    className="w-full p-2.5 aurora-input border-fuchsia-500/30 focus:border-fuchsia-500"
                     aria-label={t.characterName}
                 />
             </div>
@@ -109,26 +107,26 @@ const CharacterManagementModal: React.FC = memo(() => {
                     value={newCharInstruction}
                     onChange={(e) => setNewCharInstruction(e.target.value)}
                     rows={3}
-                    className={`w-full p-2.5 ${inputClasses} hide-scrollbar resize-none border-fuchsia-500/30 focus:border-fuchsia-500`}
+                    className="w-full p-2.5 aurora-textarea hide-scrollbar resize-none border-fuchsia-500/30 focus:border-fuchsia-500"
                     aria-label={t.characterInstruction}
                 />
             </div>
           </div>
 
           <div className="flex justify-end space-x-2 mt-4">
-            {editingCharacter && <button onClick={() => { setEditingCharacter(null); setNewCharName(''); setNewCharInstruction('');}} className="px-4 py-2 text-sm font-bold text-text-secondary bg-surface-hover rounded-xl transition-shadow hover:bg-surface-active">{t.cancelEdit}</button>}
+            {editingCharacter && <button onClick={() => { setEditingCharacter(null); setNewCharName(''); setNewCharInstruction('');}} className="px-4 py-2 text-sm text-gray-300 bg-white/5 rounded-md transition-shadow hover:shadow-[0_0_12px_2px_rgba(255,255,255,0.2)]">{t.cancelEdit}</button>}
             <button 
                 onClick={handleSave} 
                 disabled={!newCharName.trim() || !newCharInstruction.trim()}
-                className="px-4 py-2 text-sm font-bold bg-primary text-text-onAccent rounded-xl disabled:opacity-50 transition-shadow hover:shadow-primary-glow"
+                className="px-4 py-2 text-sm bg-[var(--aurora-accent-primary)] text-white rounded-md disabled:opacity-50 transition-shadow hover:shadow-[0_0_12px_2px_rgba(90,98,245,0.6)]"
             >
                 {editingCharacter ? t.saveChanges : t.addCharacter}
             </button>
           </div>
         </fieldset>
 
-        <div className="mt-6 flex justify-end flex-shrink-0 border-t border-border pt-4">
-          <button onClick={closeCharacterManagementModal} disabled={areButtonsDisabled} className="px-5 py-2 text-sm font-bold bg-surface-hover text-text-secondary rounded-xl transition-shadow hover:bg-surface-active disabled:opacity-60">{t.close}</button>
+        <div className="mt-6 flex justify-end flex-shrink-0 border-t border-[var(--aurora-border)] pt-4">
+          <button onClick={closeCharacterManagementModal} disabled={areButtonsDisabled} className="px-4 py-2 text-sm bg-white/5 rounded-md transition-shadow hover:shadow-[0_0_12px_2px_rgba(255,255,255,0.2)] disabled:opacity-60">{t.close}</button>
         </div>
       </div>
     </div>

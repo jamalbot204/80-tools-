@@ -2,7 +2,7 @@
 import React, { useState, useCallback, memo, useRef } from 'react';
 import { useSettingsUI } from '../../store/ui/useSettingsUI.ts';
 import { usePromptButtonStore } from '../../store/usePromptButtonStore.ts';
-import { useConfirmationUI } from '../../store/ui/useConfirmationUI.ts'; 
+import { useConfirmationUI } from '../../store/ui/useConfirmationUI.ts'; // ADDED
 import { PromptButton } from '../../types.ts';
 import { WrenchScrewdriverIcon, PlusIcon, TrashIcon, PencilIcon, GripVerticalIcon, CheckIcon, CloseIcon } from '../common/Icons.tsx';
 import BaseModal from '../common/BaseModal.tsx';
@@ -10,14 +10,12 @@ import BaseModal from '../common/BaseModal.tsx';
 const PromptButtonManagerModal: React.FC = memo(() => {
     const { isPromptButtonManagerOpen, closePromptButtonManager } = useSettingsUI();
     const { promptButtons, addPromptButton, updatePromptButton, reorderPromptButtons } = usePromptButtonStore();
-    const { requestDeletePromptButtonConfirmation } = useConfirmationUI(); 
+    const { requestDeletePromptButtonConfirmation } = useConfirmationUI(); // ADDED
 
     const [label, setLabel] = useState('');
     const [content, setContent] = useState('');
     const [action, setAction] = useState<'insert' | 'send'>('insert');
     const [editingId, setEditingId] = useState<string | null>(null);
-
-    const inputClasses = "bg-input-bg border border-border text-text-primary rounded-input focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-text-secondary/50";
 
     // Drag State
     const dragItem = useRef<number | null>(null);
@@ -56,13 +54,20 @@ const PromptButtonManagerModal: React.FC = memo(() => {
     const handleDelete = useCallback((e: React.MouseEvent, id: string) => {
         e.stopPropagation();
         e.preventDefault();
+        
+        // Request confirmation via global modal system instead of direct delete
         requestDeletePromptButtonConfirmation(id);
+        
+        // We don't clear edit state here immediately. 
+        // If the item is deleted by ModalManager, it will disappear from the list.
+        // We could clear it if editingId === id, but waiting for deletion is safer UX.
     }, [requestDeletePromptButtonConfirmation]);
 
     // Drag Handlers
     const handleDragStart = (e: React.DragEvent<HTMLDivElement>, position: number) => {
         dragItem.current = position;
         e.dataTransfer.effectAllowed = 'move';
+        // Set the drag image to the parent row so it looks like we are dragging the whole item
         if (e.currentTarget.parentElement) {
             e.dataTransfer.setDragImage(e.currentTarget.parentElement, 20, 20);
         }
@@ -86,7 +91,7 @@ const PromptButtonManagerModal: React.FC = memo(() => {
     };
 
     const footerButtons = (
-        <button onClick={closePromptButtonManager} className="px-5 py-2.5 text-sm font-bold text-text-secondary bg-surface-hover rounded-xl hover:bg-surface-active transition-colors">Close</button>
+        <button onClick={closePromptButtonManager} className="px-4 py-2 text-sm font-medium text-gray-300 bg-white/5 rounded hover:bg-white/10">Close</button>
     );
 
     return (
@@ -100,17 +105,17 @@ const PromptButtonManagerModal: React.FC = memo(() => {
         >
             <div className="space-y-4">
                 {/* List */}
-                <div className="bg-black/20 p-2 rounded-xl border border-border max-h-60 overflow-y-auto custom-scrollbar space-y-2">
-                    {promptButtons.length === 0 && <p className="text-center text-text-secondary py-4 italic text-xs">No buttons created yet.</p>}
+                <div className="bg-black/20 p-2 rounded border border-white/10 max-h-60 overflow-y-auto custom-scrollbar space-y-2">
+                    {promptButtons.length === 0 && <p className="text-center text-gray-500 py-4 italic text-xs">No buttons created yet.</p>}
                     {promptButtons.map((btn, idx) => (
                         <div 
                             key={btn.id}
                             onDragEnter={(e) => handleDragEnter(e, idx)}
                             onDragOver={(e) => e.preventDefault()}
-                            className="flex items-center p-2.5 bg-surface rounded-lg hover:bg-surface-hover group border border-transparent hover:border-border transition-all"
+                            className="flex items-center p-2 bg-white/5 rounded hover:bg-white/10 group"
                         >
                             <div 
-                                className="text-text-secondary mr-2 cursor-grab active:cursor-grabbing p-1 hover:text-text-primary transition-colors"
+                                className="text-gray-600 mr-2 cursor-grab active:cursor-grabbing p-1"
                                 draggable
                                 onDragStart={(e) => handleDragStart(e, idx)}
                                 onDragEnd={handleDragEnd}
@@ -120,25 +125,23 @@ const PromptButtonManagerModal: React.FC = memo(() => {
                             
                             <div className="flex-grow min-w-0 mr-2">
                                 <div className="flex items-center gap-2">
-                                    <span className="text-sm font-bold text-text-primary">{btn.label}</span>
-                                    <span className={`text-[10px] font-bold uppercase px-1.5 py-0.5 rounded border ${btn.action === 'send' ? 'text-emerald-400 border-emerald-500/30 bg-emerald-900/20' : 'text-indigo-400 border-indigo-500/30 bg-indigo-900/20'}`}>
+                                    <span className="text-sm font-medium text-gray-200">{btn.label}</span>
+                                    <span className={`text-[10px] uppercase px-1.5 py-0.5 rounded border ${btn.action === 'send' ? 'text-emerald-400 border-emerald-500/30 bg-emerald-900/20' : 'text-indigo-400 border-indigo-500/30 bg-indigo-900/20'}`}>
                                         {btn.action}
                                     </span>
                                 </div>
-                                <p className="text-xs text-text-secondary truncate mt-0.5 opacity-60">{btn.content}</p>
+                                <p className="text-xs text-gray-500 truncate">{btn.content}</p>
                             </div>
                             <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                                 <button 
                                     onClick={() => handleEdit(btn)} 
-                                    className="p-1.5 text-blue-400 hover:bg-blue-500/10 rounded-md transition-colors"
-                                    title="Edit"
+                                    className="p-1.5 text-blue-400 hover:bg-blue-500/20 rounded"
                                 >
                                     <PencilIcon className="w-3.5 h-3.5"/>
                                 </button>
                                 <button 
                                     onClick={(e) => handleDelete(e, btn.id)} 
-                                    className="p-1.5 text-red-400 hover:bg-red-500/10 rounded-md transition-colors"
-                                    title="Delete"
+                                    className="p-1.5 text-red-400 hover:bg-red-500/20 rounded"
                                 >
                                     <TrashIcon className="w-3.5 h-3.5"/>
                                 </button>
@@ -148,52 +151,52 @@ const PromptButtonManagerModal: React.FC = memo(() => {
                 </div>
 
                 {/* Editor */}
-                <div className="bg-surface-hover p-4 rounded-xl border border-border relative animate-fade-in">
-                    <h4 className="text-xs font-bold text-text-secondary uppercase tracking-widest mb-4 flex items-center opacity-60">
-                        {editingId ? <PencilIcon className="w-3.5 h-3.5 mr-2 text-blue-400"/> : <PlusIcon className="w-3.5 h-3.5 mr-2 text-green-400"/>}
+                <div className="bg-black/30 p-4 rounded border border-white/10 relative">
+                    <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 flex items-center">
+                        {editingId ? <PencilIcon className="w-3 h-3 mr-1.5 text-blue-400"/> : <PlusIcon className="w-3 h-3 mr-1.5 text-green-400"/>}
                         {editingId ? "Edit Button" : "Create New Button"}
                     </h4>
                     
-                    <div className="grid grid-cols-3 gap-4 mb-4">
+                    <div className="grid grid-cols-3 gap-3 mb-3">
                         <div className="col-span-2">
-                            <label className="block text-[10px] font-bold text-text-secondary mb-1 uppercase tracking-wider">Label</label>
+                            <label className="block text-[10px] text-gray-500 mb-1">Label</label>
                             <input 
                                 type="text" 
                                 value={label} 
                                 onChange={e => setLabel(e.target.value)} 
                                 placeholder="e.g. Fix Grammar"
-                                className={`w-full p-2.5 ${inputClasses} text-sm`}
+                                className="w-full p-2 aurora-input text-sm"
                             />
                         </div>
                         <div>
-                            <label className="block text-[10px] font-bold text-text-secondary mb-1 uppercase tracking-wider">Type</label>
+                            <label className="block text-[10px] text-gray-500 mb-1">Type</label>
                             <select 
                                 value={action} 
                                 onChange={e => setAction(e.target.value as any)}
-                                className={`w-full p-2.5 ${inputClasses} text-sm`}
+                                className="w-full p-2 aurora-select text-sm"
                             >
-                                <option value="insert" className="bg-surface">Insert Text</option>
-                                <option value="send" className="bg-surface">Send Now</option>
+                                <option value="insert">Insert Text</option>
+                                <option value="send">Send Immediately</option>
                             </select>
                         </div>
                     </div>
                     
-                    <div className="mb-4">
-                        <label className="block text-[10px] font-bold text-text-secondary mb-1 uppercase tracking-wider">Content / Prompt</label>
+                    <div className="mb-3">
+                        <label className="block text-[10px] text-gray-500 mb-1">Content / Prompt</label>
                         <textarea 
                             value={content} 
                             onChange={e => setContent(e.target.value)} 
                             placeholder="e.g. Please fix the grammar in the following text:"
-                            className={`w-full p-2.5 ${inputClasses} text-sm h-24 resize-none leading-relaxed`}
+                            className="w-full p-2 aurora-textarea text-sm h-20 resize-none"
                         />
                     </div>
 
-                    <div className="flex justify-end gap-3">
-                        {editingId && <button onClick={handleCancelEdit} className="px-4 py-2 text-xs font-bold text-text-secondary bg-surface rounded-lg hover:bg-surface-active transition-colors">Cancel</button>}
+                    <div className="flex justify-end gap-2">
+                        {editingId && <button onClick={handleCancelEdit} className="px-3 py-1.5 text-xs text-gray-400 bg-white/5 rounded hover:bg-white/10">Cancel</button>}
                         <button 
                             onClick={handleSave} 
                             disabled={!label.trim() || !content.trim()}
-                            className="px-5 py-2 text-xs font-bold text-white bg-indigo-600 rounded-lg hover:bg-indigo-500 flex items-center transition-all shadow-lg shadow-indigo-900/20 disabled:opacity-50"
+                            className="px-3 py-1.5 text-xs font-bold text-white bg-indigo-600 rounded hover:bg-indigo-500 flex items-center disabled:opacity-50"
                         >
                             <CheckIcon className="w-3.5 h-3.5 mr-1.5" />
                             {editingId ? "Update" : "Create"}

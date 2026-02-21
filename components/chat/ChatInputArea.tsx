@@ -241,7 +241,7 @@ const ChatInputArea: React.FC<ChatInputAreaProps> = memo(({ isReorderingActive }
                 )}
 
                 <div 
-                    className={`border transition-all duration-200 relative overflow-hidden ${isDragging ? 'border-dashed border-primary bg-primary/10 ring-2 ring-primary/50 scale-[1.01]' : 'border-border bg-input-bg backdrop-blur-xl shadow-2xl'} ${isLoading ? 'ring-1 ring-primary/50' : ''}`}
+                    className={`border transition-all duration-200 relative overflow-hidden ${isDragging ? 'border-dashed border-[var(--aurora-accent-primary)] bg-[var(--aurora-accent-primary)]/10 ring-2 ring-[var(--aurora-accent-primary)]/50 scale-[1.01]' : 'border-white/10 bg-[var(--aurora-input-bg)] backdrop-blur-xl shadow-2xl'} ${isLoading ? 'ring-1 ring-[var(--aurora-accent-primary)]/50' : ''}`}
                     style={{ borderRadius: 'var(--aurora-input-radius)' }}
                     onDragOver={handleFileDragOver}
                     onDragLeave={handleFileDragLeave}
@@ -250,7 +250,7 @@ const ChatInputArea: React.FC<ChatInputAreaProps> = memo(({ isReorderingActive }
                     {isDragging && (
                         <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm pointer-events-none transition-opacity">
                             <div className="text-white font-bold text-lg flex items-center animate-bounce">
-                                <DocumentIcon className="w-8 h-8 mr-3 text-primary" />
+                                <DocumentIcon className="w-8 h-8 mr-3 text-[var(--aurora-accent-primary)]" />
                                 <span>Drop files to attach</span>
                             </div>
                         </div>

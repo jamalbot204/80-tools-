@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, memo, useCallback } from 'react';
 import { UserIcon, PencilIcon } from '../common/Icons.tsx';
 import useAutoResizeTextarea from '../../hooks/useAutoResizeTextarea.ts';
@@ -48,7 +47,7 @@ const InstructionEditModal: React.FC<InstructionEditModalProps> = memo(({
     <>
         <button
             onClick={onClose}
-            className="px-4 py-2 text-sm font-medium text-text-secondary bg-surface-hover rounded-md hover:shadow-[0_0_12px_2px_rgba(255,255,255,0.2)]"
+            className="px-4 py-2 text-sm font-medium text-gray-300 bg-white/5 rounded-md hover:shadow-[0_0_12px_2px_rgba(255,255,255,0.2)]"
         >
             {t.cancel}
         </button>
@@ -70,12 +69,12 @@ const InstructionEditModal: React.FC<InstructionEditModalProps> = memo(({
         footer={footerButtons}
         maxWidth="sm:max-w-2xl"
     >
-        <div className="relative p-1 rounded-r-xl rounded-l-md border border-border border-l-4 border-l-purple-500 bg-gradient-to-r from-purple-500/5 to-transparent flex-grow flex flex-col min-h-0">
+        <div className="relative p-1 rounded-r-xl rounded-l-md border border-white/10 border-l-4 border-l-purple-500 bg-gradient-to-r from-purple-500/5 to-transparent flex-grow flex flex-col min-h-0">
             <textarea
                 ref={textareaRef}
                 value={editText}
                 onChange={handleTextChange}
-                className="w-full h-full p-4 bg-transparent resize-none hide-scrollbar text-sm sm:text-base leading-relaxed focus:outline-none placeholder-text-secondary text-text-primary"
+                className="w-full h-full p-4 bg-transparent resize-none hide-scrollbar text-sm sm:text-base leading-relaxed focus:outline-none placeholder-gray-500"
                 placeholder={t.enterMessageContent}
                 style={{ minHeight: '300px' }} 
                 aria-label="Instruction content editor"

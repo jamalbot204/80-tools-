@@ -16,8 +16,6 @@ const StrategySetupModal: React.FC = memo(() => {
     const [strategyContent, setStrategyContent] = useState('');
     const [ghostResponse, setGhostResponse] = useState('');
 
-    const inputClasses = "bg-input-bg border border-border text-text-primary rounded-input focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-text-secondary/50";
-
     useEffect(() => {
         if (isStrategySetupModalOpen && currentChatSession) {
             setIsEnabled(currentChatSession.settings.isStrategyToolEnabled ?? false);
@@ -86,7 +84,7 @@ const StrategySetupModal: React.FC = memo(() => {
                     <textarea
                         value={strategyContent}
                         onChange={(e) => setStrategyContent(e.target.value)}
-                        className={`w-full p-3 ${inputClasses} text-sm h-64 resize-y leading-relaxed font-mono`}
+                        className="w-full p-3 aurora-textarea text-sm border-amber-500/30 focus:border-amber-500 rounded-md h-64 resize-y leading-relaxed font-mono"
                         placeholder="Enter your strict operating protocol here..."
                     />
                 </div>
@@ -103,7 +101,7 @@ const StrategySetupModal: React.FC = memo(() => {
                     <textarea
                         value={ghostResponse}
                         onChange={(e) => setGhostResponse(e.target.value)}
-                        className={`w-full p-3 ${inputClasses} text-sm h-20 resize-y leading-relaxed font-mono`}
+                        className="w-full p-3 aurora-textarea text-sm border-amber-500/30 focus:border-amber-500 rounded-md h-20 resize-y leading-relaxed font-mono"
                         placeholder="Default: OK I UNDERSTAND AND I WILL FOLLOW THEM STEP BY STEP"
                     />
                 </div>

@@ -67,14 +67,14 @@ const AudioProgressBar: React.FC<AudioProgressBarProps> = memo(({ onSeekToAbsolu
   const progressPercent = totalDuration > 0 ? (displayTime / totalDuration) * 100 : 0;
 
   return (
-    <div className="flex items-center w-full space-x-2 px-1 pt-1.5 sm:pt-2" dir="ltr">
-      <span className="text-xs text-text-secondary w-8 text-right tabular-nums flex-shrink-0">{formatTime(displayTime)}</span>
+    <div className="flex items-center w-full space-x-1 px-1 pt-1.5 sm:pt-2" dir="ltr">
+      <span className="text-xs text-gray-400 w-8 text-right tabular-nums flex-shrink-0">{formatTime(displayTime)}</span>
       <div
-        className="flex-grow h-1.5 sm:h-2 bg-surface-hover rounded-full cursor-pointer group relative min-w-[30px] sm:min-w-[50px] overflow-hidden"
+        className="flex-grow h-1.5 sm:h-2 bg-black/30 rounded-full cursor-pointer group relative min-w-[30px] sm:min-w-[50px]"
         onClick={handleProgressClick}
       >
         <div
-          className="absolute top-0 left-0 h-full bg-primary group-hover:bg-primary-hover rounded-full transition-all duration-150"
+          className="absolute top-0 left-0 h-full bg-blue-500 group-hover:bg-blue-400 rounded-full transition-colors"
           style={{ width: `${progressPercent}%` }}
         />
         <input
@@ -93,7 +93,7 @@ const AudioProgressBar: React.FC<AudioProgressBarProps> = memo(({ onSeekToAbsolu
           aria-label="Audio progress seek"
         />
       </div>
-      <span className="text-xs text-text-secondary w-8 tabular-nums flex-shrink-0">{formatTime(totalDuration)}</span>
+      <span className="text-xs text-gray-400 w-8 tabular-nums flex-shrink-0">{formatTime(totalDuration)}</span>
     </div>
   );
 });

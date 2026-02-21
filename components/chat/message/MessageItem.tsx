@@ -72,18 +72,21 @@ const MessageItemComponent: React.FC<MessageItemProps> = ({ message, canRegenera
   const { openChatAttachmentsModal } = useSettingsUI();
   const { t } = useTranslation();
 
+  // --- Range Selection Handler ---
   const handleSelectionClick = useCallback((e: React.MouseEvent) => {
       e.stopPropagation();
       if (!isSelectionModeActive) return;
 
       if (e.shiftKey && currentChatSession?.messages) {
-          e.preventDefault();
+          e.preventDefault(); // Prevent text selection
           selectRange(message.id, currentChatSession.messages);
       } else {
           toggleMessageSelection(message.id);
       }
   }, [isSelectionModeActive, message.id, currentChatSession?.messages, selectRange, toggleMessageSelection]);
+  // ------------------------------
 
+  // --- Interactive Choices Logic ---
   const isInteractiveChoicesEnabled = currentChatSession?.settings.enableInteractiveChoices ?? false;
   
   const { cleanContent, choices } = useMemo(() => {
@@ -94,6 +97,7 @@ const MessageItemComponent: React.FC<MessageItemProps> = ({ message, canRegenera
   }, [message.content, isInteractiveChoicesEnabled]);
   
   const displayContent = cleanContent;
+  // ---------------------------------
 
   const handleLockSeed = useCallback(async () => {
       if (!currentChatSession || message.seedUsed === undefined) return;
@@ -111,7 +115,7 @@ const MessageItemComponent: React.FC<MessageItemProps> = ({ message, canRegenera
 
       return (
           <div className="flex justify-center items-center my-6 w-full opacity-70 select-none pointer-events-none animate-message-enter">
-              <span className="text-[10px] sm:text-xs font-medium text-text-secondary bg-surface/50 px-3 py-1 rounded-full border border-border flex items-center shadow-aurora-sm">
+              <span className="text-[10px] sm:text-xs font-medium text-[var(--aurora-text-secondary)] bg-black/20 px-3 py-1 rounded-full border border-white/5 flex items-center shadow-sm">
                   <ClockIcon className="w-3 h-3 mr-1.5 opacity-60" />
                   {displayDate} &bull; {displayTime}
               </span>
@@ -126,13 +130,13 @@ const MessageItemComponent: React.FC<MessageItemProps> = ({ message, canRegenera
   const extractedThoughts = message.thoughts;
 
   const maxWordsForThisMessage = message.ttsWordsPerSegmentCache ?? currentChatSession?.settings?.ttsSettings?.maxWordsPerSegment ?? 999999;
-  const textSegmentsForTts = splitTextForTts(displayContent, maxWordsForThisMessage);
+  const textSegmentsForTts = splitTextForTts(displayContent, maxWordsForThisMessage); // Use displayContent (cleaned) for TTS
   const hasAnyCachedAudio = !!message.cachedAudioSegmentCount && message.cachedAudioSegmentCount > 0;
   const allTtsPartsCached = hasAnyCachedAudio && message.cachedAudioSegmentCount === textSegmentsForTts.length;
 
   if (message.role === ChatMessageRole.SYSTEM) {
     const isGithubMessage = message.content.includes("GitHub repository");
-    return ( <div className="flex justify-center items-center my-3 w-full animate-message-enter" id={`message-item-${message.id}`}><div className="text-center text-xs text-text-secondary bg-surface/50 px-4 py-1.5 rounded-full shadow-inner flex items-center gap-2 backdrop-blur-sm border border-border">{isGithubMessage && <GitHubIcon className="w-4 h-4 flex-shrink-0" />}<p>{message.content}</p></div></div>);
+    return ( <div className="flex justify-center items-center my-3 w-full animate-message-enter" id={`message-item-${message.id}`}><div className="text-center text-xs text-gray-400 bg-black/25 px-4 py-1.5 rounded-full shadow-inner flex items-center gap-2 backdrop-blur-sm border border-white/5">{isGithubMessage && <GitHubIcon className="w-4 h-4 flex-shrink-0" />}<p>{message.content}</p></div></div>);
   }
 
   if (message.isSystemReminder) {
@@ -147,25 +151,25 @@ const MessageItemComponent: React.FC<MessageItemProps> = ({ message, canRegenera
 
       return (
           <div 
-            className={`flex justify-center items-center my-2 w-full group/divider relative animate-message-enter transition-all duration-200 ${isSelectionModeActive ? 'cursor-pointer' : ''} ${isSelectedAnchor ? 'bg-blue-500/20 py-3 rounded-lg border border-blue-500/30 my-3' : ''}`} 
+            className={`flex justify-center items-center my-2 w-full group/divider relative animate-message-enter transition-all duration-200 ${isSelectionModeActive ? 'cursor-pointer' : ''} ${isSelectedAnchor ? 'bg-blue-900/20 py-3 rounded-lg border border-blue-500/30 my-3' : ''}`} 
             id={`message-item-${message.id}`}
             onClick={handleSelectionClick}
           >
               <div className="relative flex items-center">
                   <div 
-                      className={`flex items-center justify-center p-1.5 rounded-full bg-surface-hover border border-border transition-all cursor-help ${isLatestMemoryUpdate ? 'border-cyan-500/50 shadow-[0_0_10px_rgba(6,182,212,0.3)] bg-cyan-900/20' : 'hover:border-primary hover:bg-primary/10'}`}
+                      className={`flex items-center justify-center p-1.5 rounded-full bg-white/5 border border-white/5 transition-all cursor-help ${isLatestMemoryUpdate ? 'border-cyan-500/50 shadow-[0_0_10px_rgba(6,182,212,0.3)] bg-cyan-900/20' : 'hover:border-[var(--aurora-accent-primary)] hover:bg-[var(--aurora-accent-primary)]/10'}`}
                   >
                       {isLatestMemoryUpdate ? (
                           <BrainIcon className="w-4 h-4 text-cyan-400 animate-pulse" />
                       ) : (
-                          <ArrowPathIcon className="w-3.5 h-3.5 text-text-secondary group-hover/divider:text-primary transition-colors" />
+                          <ArrowPathIcon className="w-3.5 h-3.5 text-gray-500 group-hover/divider:text-[var(--aurora-accent-primary)] transition-colors" />
                       )}
                   </div>
                   
                   {!isSelectionModeActive && (
                       <button
                           onClick={handleDeleteAnchor}
-                          className="absolute left-full ml-3 p-1.5 text-text-secondary hover:text-red-400 bg-surface rounded-full border border-border opacity-0 group-hover/divider:opacity-100 transition-all duration-200 hover:bg-red-900/30 hover:border-red-500/50 transform -translate-x-2 group-hover/divider:translate-x-0 z-30"
+                          className="absolute left-full ml-3 p-1.5 text-gray-500 hover:text-red-400 bg-black/60 rounded-full border border-white/10 opacity-0 group-hover/divider:opacity-100 transition-all duration-200 hover:bg-red-900/30 hover:border-red-500/50 transform -translate-x-2 group-hover/divider:translate-x-0 z-30"
                           title="Delete Anchor (Rollback Memory)"
                       >
                           <TrashIcon className="w-3.5 h-3.5" />
@@ -173,12 +177,12 @@ const MessageItemComponent: React.FC<MessageItemProps> = ({ message, canRegenera
                   )}
               </div>
               
-              <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-96 max-w-[90vw] bg-surface/90 border border-border rounded-lg p-3 shadow-aurora-lg opacity-0 group-hover/divider:opacity-100 transition-opacity pointer-events-none group-hover/divider:pointer-events-auto z-20">
-                  <p className="text-xs font-bold text-text-secondary mb-1 flex items-center">
+              <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-96 max-w-[90vw] bg-black/90 border border-white/10 rounded-lg p-3 shadow-xl opacity-0 group-hover/divider:opacity-100 transition-opacity pointer-events-none group-hover/divider:pointer-events-auto z-20">
+                  <p className="text-xs font-bold text-gray-400 mb-1 flex items-center">
                       {isLatestMemoryUpdate ? <BrainIcon className="w-3 h-3 mr-1.5 text-cyan-400"/> : null}
                       {message.hasMemoryUpdate ? (isLatestMemoryUpdate ? "USER PROFILE UPDATE (Current)" : "USER PROFILE SNAPSHOT") : "System Reminder Injected"}
                   </p>
-                  <pre className="text-[10px] text-text-secondary font-mono whitespace-pre-wrap max-h-40 overflow-y-auto">
+                  <pre className="text-[10px] text-gray-300 font-mono whitespace-pre-wrap max-h-40 overflow-y-auto custom-scrollbar">
                       {message.content}
                   </pre>
               </div>
@@ -192,11 +196,11 @@ const MessageItemComponent: React.FC<MessageItemProps> = ({ message, canRegenera
   
   let bubbleClasses = '';
   if (isUser) {
-      bubbleClasses = 'bg-primary text-text-onAccent rounded-2xl rounded-br-sm shadow-primary-glow border border-border';
+      bubbleClasses = 'bg-[var(--aurora-msg-user-bg)] text-[var(--aurora-text-on-accent)] rounded-2xl rounded-br-sm shadow-md border border-[var(--aurora-border)]';
   } else if (isError) {
-      bubbleClasses = 'bg-danger/10 backdrop-blur-md border border-danger/40 text-red-100 shadow-aurora-md rounded-2xl rounded-bl-sm';
+      bubbleClasses = 'bg-red-900/30 backdrop-blur-md border border-red-500/50 text-red-100 shadow-lg shadow-red-900/20 rounded-2xl rounded-bl-sm';
   } else {
-      bubbleClasses = 'bg-surface backdrop-blur-md border border-border text-text-onSurface rounded-2xl rounded-bl-sm shadow-aurora-sm';
+      bubbleClasses = 'bg-[var(--aurora-msg-ai-bg)] backdrop-blur-md border border-[var(--aurora-border)] text-[var(--aurora-text-on-surface)] rounded-2xl rounded-bl-sm shadow-sm';
   }
 
   const isMainButtonMultiFetching = audioState.activeMultiPartFetches.has(message.id);
@@ -212,33 +216,35 @@ const MessageItemComponent: React.FC<MessageItemProps> = ({ message, canRegenera
   const overallAudioErrorMessage = segmentFetchError || currentPlayerError;
   const hasErrorOverall = !!overallAudioErrorMessage;
 
+  // Smart Error Handling Logic
+  // Only show Refresh button if error is explicitly about attachments
   const shouldShowRefreshButton = isError && message.errorType === 'link_expired';
 
   return (
     <div 
         id={`message-item-${message.id}`} 
-        className={`group flex items-start mb-5 w-full relative transition-all duration-300 animate-message-enter ${isSelected ? 'bg-primary/10 rounded-xl -mx-2 px-2 py-2 border border-primary/30 ring-1 ring-primary/20 shadow-primary-glow' : ''} ${isSelectionModeActive ? 'cursor-pointer hover:bg-surface-hover/30' : ''} ${layoutClasses} message-item-root`} 
+        className={`group flex items-start mb-4 w-full relative transition-colors duration-200 animate-message-enter ${isSelected ? 'bg-blue-900/20 rounded-xl -mx-2 px-2 py-2 border border-blue-500/30' : ''} ${isSelectionModeActive ? 'cursor-pointer' : ''} ${layoutClasses} message-item-root`} 
         onClick={handleSelectionClick} 
         role="listitem"
     >
       {!isUser && isSelectionModeActive && (
           <div className="flex-shrink-0 self-center px-2 flex items-center space-x-2">
               {selectionOrder > 0 && (
-                  <span className="text-xs font-bold text-text-onAccent bg-primary rounded-full w-5 h-5 flex items-center justify-center shadow-aurora-sm">
+                  <span className="text-xs font-bold text-blue-300 bg-blue-900/80 rounded-full w-5 h-5 flex items-center justify-center shadow">
                       {selectionOrder}
                   </span>
               )}
               <input 
                 type="checkbox" 
                 checked={isSelected} 
-                onChange={() => {}}
-                className="w-4 h-4 text-primary bg-input-bg border-border rounded focus:ring-primary focus:ring-offset-background cursor-pointer pointer-events-none" 
+                onChange={() => {}} /* Handled by parent div onClick for shift support */
+                className="w-4 h-4 text-[var(--aurora-accent-primary)] bg-black/30 border-white/20 rounded focus:ring-[var(--aurora-accent-primary)] focus:ring-offset-black cursor-pointer pointer-events-none" 
                 aria-label={`Select message from ${message.role}`} 
               />
           </div>
       )}
       <div className={`flex flex-col ${isUser ? 'items-end' : 'items-start'} max-w-5xl w-full sm:w-auto`}>
-        {isModel && message.isStreaming && !isError && !extractedThoughts && (<div className={`flex items-center space-x-1.5 mb-2 px-3 py-2 rounded-2xl shadow-aurora-sm ${message.characterName ? 'bg-secondary/20 border border-secondary/20' : 'bg-surface-hover border border-border'} animate-pulse`} aria-label="AI is thinking" role="status"><div className="w-1.5 h-1.5 bg-text-secondary rounded-full animate-bounce"></div><div className="w-1.5 h-1.5 bg-text-secondary rounded-full animate-bounce delay-75"></div><div className="w-1.5 h-1.5 bg-text-secondary rounded-full animate-bounce delay-150"></div></div>)}
+        {isModel && message.isStreaming && !isError && !extractedThoughts && (<div className={`flex items-center space-x-1.5 mb-1.5 px-3 py-2 rounded-2xl shadow-sm ${message.characterName ? 'bg-purple-900/30 border border-purple-500/20' : 'bg-white/5 border border-white/5'} animate-pulse`} aria-label="AI is thinking" role="status"><div className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce"></div><div className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce delay-75"></div><div className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce delay-150"></div></div>)}
         {isModel && !isError && extractedThoughts && (
             <MessageThoughts 
                 messageId={message.id}
@@ -248,10 +254,10 @@ const MessageItemComponent: React.FC<MessageItemProps> = ({ message, canRegenera
             />
         )}
         {(isUser || isModel || isError) && (
-            <div className={`px-5 py-4 ${bubbleClasses} relative w-full sm:w-auto mt-1 min-w-[120px] transition-all duration-300 group-hover:shadow-aurora-md`}>
+            <div className={`px-5 py-4 ${bubbleClasses} relative w-full sm:w-auto mt-1 min-w-[100px]`}>
                 <div className="sticky top-2 z-20 flex w-full h-0 pointer-events-none">
-                    <div className="absolute top-0 w-fit ltr:-left-3 rtl:-right-3 flex items-start opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-200 pointer-events-auto transform translate-y-[-10px] group-hover:translate-y-0" aria-label="Message actions">
-                        <div className="flex items-center gap-1 p-1 bg-surface-active/95 backdrop-blur-xl rounded-lg border border-border shadow-aurora-lg scale-90 hover:scale-100 origin-top">
+                    <div className="absolute top-0 w-fit ltr:-left-3 rtl:-right-3 flex items-start opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200 pointer-events-auto" aria-label="Message actions">
+                        <div className="flex items-center gap-1 p-1 bg-black/60 backdrop-blur-md rounded-lg border border-white/10 shadow-lg scale-90 hover:scale-100 origin-top">
                             {displayContent.trim() && !isError && !message.isGithubContextMessage && (
                                 <>
                                     <MessageAudioControls 
@@ -263,10 +269,11 @@ const MessageItemComponent: React.FC<MessageItemProps> = ({ message, canRegenera
                                         isSelectionModeActive={isSelectionModeActive} 
                                     />
                                     {hasAnyCachedAudio && !isAnyAudioOperationActiveForMessage && (
-                                        <ResetAudioCacheButton onClick={handleResetCacheClick} disabled={isAnyAudioOperationActiveForMessage || isSelectionModeActive} title={t.resetAudioCache} className="hover:bg-surface-hover" />
+                                        <ResetAudioCacheButton onClick={handleResetCacheClick} disabled={isAnyAudioOperationActiveForMessage || isSelectionModeActive} title={t.resetAudioCache} className="hover:bg-white/10" />
                                     )}
                                 </>
                             )}
+                            {/* Hide Actions menu for errors to simplify UI as requested */}
                             {!isError && (
                                 <MessageActions 
                                     message={message} 
@@ -287,17 +294,17 @@ const MessageItemComponent: React.FC<MessageItemProps> = ({ message, canRegenera
                             onClick={() => toggleFavoriteMessage(message.id)}
                             title={message.isFavorited ? 'Remove from favorites' : 'Add to favorites'}
                             aria-label={message.isFavorited ? 'Remove message from favorites' : 'Add message to favorites'}
-                            className={`absolute top-0 ltr:-right-3 rtl:-left-3 p-1.5 opacity-0 group-hover:opacity-100 transition-all focus:opacity-100 rounded-full hover:bg-white/10 ${isSelectionModeActive ? 'hidden' : ''} pointer-events-auto transform translate-y-[-10px] group-hover:translate-y-0`}
+                            className={`absolute top-0 ltr:-right-3 rtl:-left-3 p-1.5 opacity-0 group-hover:opacity-100 transition-opacity focus:opacity-100 rounded-full hover:bg-black/20 ${isSelectionModeActive ? 'hidden' : ''} pointer-events-auto`}
                         >
-                            <StarIcon filled={!!message.isFavorited} className={`w-3.5 h-3.5 ${message.isFavorited ? 'text-yellow-400 drop-shadow-md' : 'text-text-secondary opacity-50 hover:opacity-100'}`} />
+                            <StarIcon filled={!!message.isFavorited} className={`w-3.5 h-3.5 ${message.isFavorited ? 'text-yellow-400' : 'text-current opacity-50 hover:opacity-100'}`} />
                         </button>
                     )}
                 </div>
 
-                <>{isModel && message.characterName && (<div className="flex items-center mb-3 pb-1.5 border-b border-border"><UsersIcon className="w-3.5 h-3.5 mr-1.5 text-secondary" /><p className="text-xs font-bold text-secondary uppercase tracking-wider">{message.characterName}</p></div>)}
+                <>{isModel && message.characterName && (<div className="flex items-center mb-2 pb-1 border-b border-black/10 dark:border-white/10"><UsersIcon className="w-3.5 h-3.5 mr-1.5 text-purple-600 dark:text-purple-300" /><p className="text-xs font-bold text-purple-600 dark:text-purple-300 uppercase tracking-wide">{message.characterName}</p></div>)}
                 
                 {message.toolInvocations && message.toolInvocations.length > 0 && (
-                    <div className="mb-3">
+                    <div className="mb-2">
                         {message.toolInvocations.map((invocation, idx) => (
                             invocation.toolName === 'execute_python' ? (
                                 <PythonExecutionBlock key={idx} invocation={invocation} />
@@ -309,7 +316,7 @@ const MessageItemComponent: React.FC<MessageItemProps> = ({ message, canRegenera
                 {message.isGithubContextMessage ? (
                     <div className="flex items-center space-x-2 text-sm py-2">
                         <GitHubIcon className="w-5 h-5 flex-shrink-0 opacity-80" />
-                        <span className="font-medium text-text-primary">{t.githubContextAdded}</span>
+                        <span className="font-medium">{t.githubContextAdded}</span>
                     </div>
                 ) : (
                     <MessageContent 
@@ -320,15 +327,17 @@ const MessageItemComponent: React.FC<MessageItemProps> = ({ message, canRegenera
                         onToggleExpansion={onToggleExpansion} 
                     />
                 )}
+                {/* Interactive Choices Rendering */}
                 {isInteractiveChoicesEnabled && choices.length > 0 && (
                     <InteractiveChoices choices={choices} />
                 )}
 
+                {/* Specific Error Actions: Refresh Link */}
                 {shouldShowRefreshButton && (
-                    <div className="mt-4 bg-red-950/30 border border-red-500/20 rounded-xl p-4 shadow-aurora-sm">
+                    <div className="mt-3 bg-red-950/40 border border-red-500/30 rounded-lg p-3">
                         <button 
                             onClick={(e) => { e.stopPropagation(); currentChatSession && openChatAttachmentsModal(currentChatSession, { autoHighlightRefresh: true }); }}
-                            className="flex items-center px-5 py-2.5 text-xs font-bold text-white bg-red-600 hover:bg-red-500 rounded-lg transition-all w-full sm:w-auto justify-center shadow-lg shadow-red-900/20 transform hover:scale-[1.02]"
+                            className="flex items-center px-4 py-2 text-xs font-bold text-white bg-red-600 hover:bg-red-500 rounded-md transition-colors w-full sm:w-auto justify-center shadow-md shadow-red-900/20"
                         >
                             <ArrowPathIcon className="w-3.5 h-3.5 ltr:mr-2 rtl:ml-2 rtl:mr-0 animate-pulse" />
                             Refresh Attachments (Fix Link)
@@ -341,13 +350,13 @@ const MessageItemComponent: React.FC<MessageItemProps> = ({ message, canRegenera
                     attachments={message.attachments || []} 
                     isSelectionModeActive={isSelectionModeActive} 
                 />
-                {groundingChunks && groundingChunks.length > 0 && (<div className="mt-5 pt-3.5 border-t border-border"><h4 className="text-[10px] font-bold uppercase tracking-widest mb-2.5 opacity-60 flex items-center text-text-secondary"><MagnifyingGlassIcon className="w-3 h-3 mr-1.5" />{t.sources}</h4><ul className="grid grid-cols-1 gap-1.5">{groundingChunks.map((chunk: any, index: number) => (<li key={index} className="text-xs truncate"><a href={chunk.web.uri} target="_blank" rel="noopener noreferrer" title={chunk.web.uri} className="text-blue-400 hover:text-blue-300 hover:underline flex items-center bg-surface-hover/50 px-2.5 py-1.5 rounded-lg border border-border transition-colors"><span className="mr-2 opacity-50 font-mono">{index + 1}.</span> {chunk.web.title || chunk.web.uri}</a></li>))}</ul></div>)}</>
-                <><div className="text-[10px] mt-3 opacity-60 flex items-center space-x-2.5 font-medium text-text-secondary"><span>{new Date(message.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>{displayContent.trim() && !isError && (<><span>&bull;</span><span>{displayContent.trim().split(/\s+/).filter(Boolean).length} words</span></>)}
+                {groundingChunks && groundingChunks.length > 0 && (<div className="mt-4 pt-3 border-t border-black/10 dark:border-white/10"><h4 className="text-[10px] font-bold uppercase tracking-widest mb-2 opacity-60 flex items-center"><MagnifyingGlassIcon className="w-3 h-3 mr-1.5" />{t.sources}</h4><ul className="grid grid-cols-1 gap-1">{groundingChunks.map((chunk: any, index: number) => (<li key={index} className="text-xs truncate"><a href={chunk.web.uri} target="_blank" rel="noopener noreferrer" title={chunk.web.uri} className="text-blue-500 dark:text-blue-300 hover:underline flex items-center bg-black/5 dark:bg-black/20 px-2 py-1 rounded border border-black/5 dark:border-white/5"><span className="mr-2 opacity-50">{index + 1}.</span> {chunk.web.title || chunk.web.uri}</a></li>))}</ul></div>)}</>
+                <><div className="text-[10px] mt-2 opacity-60 flex items-center space-x-2 font-medium"><span>{new Date(message.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>{displayContent.trim() && !isError && (<><span>&bull;</span><span>{displayContent.trim().split(/\s+/).filter(Boolean).length} words</span></>)}
                 {message.hasMemoryUpdate && (
                     <>
                         <span>&bull;</span>
                         <span 
-                            className={`flex items-center font-bold ${isLatestMemoryUpdate ? 'text-cyan-400 animate-pulse' : 'text-text-secondary opacity-70'}`} 
+                            className={`flex items-center font-bold ${isLatestMemoryUpdate ? 'text-cyan-400 animate-pulse' : 'text-gray-500 opacity-70'}`} 
                             title={isLatestMemoryUpdate ? "User Profile Update (Current)" : "User Profile Snapshot (Historical)"}
                         >
                             <BrainIcon className="w-3 h-3 mr-1" />
@@ -355,15 +364,16 @@ const MessageItemComponent: React.FC<MessageItemProps> = ({ message, canRegenera
                         </span>
                     </>
                 )}
+                {/* Seed Display */}
                 {message.seedUsed !== undefined && (
                     <>
                         <span>&bull;</span>
-                        <div className="flex items-center gap-1.5 group/seed">
+                        <div className="flex items-center gap-1 group/seed">
                             <span 
-                                className="flex items-center cursor-help text-teal-400 hover:text-teal-300 transition-colors"
+                                className="flex items-center cursor-help text-teal-500/70 hover:text-teal-400 transition-colors"
                                 title={`Seed: ${message.seedUsed}`}
                             >
-                                <KeyIcon className="w-3 h-3 mr-1" />
+                                <KeyIcon className="w-3 h-3 mr-0.5" />
                                 {message.seedUsed}
                             </span>
                             <button
@@ -376,7 +386,7 @@ const MessageItemComponent: React.FC<MessageItemProps> = ({ message, canRegenera
                         </div>
                     </>
                 )}
-                </div>{isModel && generationTime !== undefined && (<p className="text-[10px] mt-1 text-green-400/70">Generated in {generationTime.toFixed(1)}s</p>)}{hasErrorOverall && (<p className="text-xs mt-2 text-red-300 bg-red-900/20 px-3 py-2 rounded-lg border border-red-500/20 shadow-aurora-sm" title={overallAudioErrorMessage || undefined}>{t.audioError}: {overallAudioErrorMessage?.substring(0,50) || "Playback failed."}{overallAudioErrorMessage && overallAudioErrorMessage.length > 50 ? "..." : ""}</p>)}
+                </div>{isModel && generationTime !== undefined && (<p className="text-[10px] mt-0.5 text-green-600/70 dark:text-green-300/70">Generated in {generationTime.toFixed(1)}s</p>)}{hasErrorOverall && (<p className="text-xs mt-1 text-red-300 bg-red-900/20 px-2 py-1 rounded border border-red-500/20" title={overallAudioErrorMessage || undefined}>{t.audioError}: {overallAudioErrorMessage?.substring(0,50) || "Playback failed."}{overallAudioErrorMessage && overallAudioErrorMessage.length > 50 ? "..." : ""}</p>)}
                 </>
             </div>
         )}
@@ -384,15 +394,15 @@ const MessageItemComponent: React.FC<MessageItemProps> = ({ message, canRegenera
        {isUser && isSelectionModeActive && (
            <div className="flex-shrink-0 self-center px-2 flex items-center space-x-2">
                {selectionOrder > 0 && (
-                   <span className="text-xs font-bold text-text-onAccent bg-primary rounded-full w-5 h-5 flex items-center justify-center shadow-aurora-sm">
+                   <span className="text-xs font-bold text-blue-300 bg-blue-900/80 rounded-full w-5 h-5 flex items-center justify-center shadow">
                        {selectionOrder}
                    </span>
                )}
                <input 
                 type="checkbox" 
                 checked={isSelected} 
-                onChange={() => {}}
-                className="w-4 h-4 text-primary bg-input-bg border-border rounded focus:ring-primary focus:ring-offset-background cursor-pointer pointer-events-none" 
+                onChange={() => {}} /* Handled by parent div onClick for shift support */
+                className="w-4 h-4 text-[var(--aurora-accent-primary)] bg-black/30 border-white/20 rounded focus:ring-[var(--aurora-accent-primary)] focus:ring-offset-black cursor-pointer pointer-events-none" 
                 aria-label={`Select message from ${message.role}`} 
                />
            </div>

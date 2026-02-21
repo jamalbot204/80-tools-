@@ -1,4 +1,3 @@
-
 import React, { memo } from 'react';
 import { PlayIcon, StopIcon } from '../common/Icons.tsx';
 import { useTranslation } from '../../hooks/useTranslation.ts';
@@ -39,13 +38,13 @@ const AutoSendControls: React.FC<AutoSendControlsProps> = memo(({
   errorRetryCountdown,    
 }) => {
   const { t } = useTranslation();
-  const commonInputClass = "bg-input-bg border border-border text-text-primary rounded-input focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-text-secondary/50 p-1.5 sm:p-2 text-sm disabled:opacity-50";
+  const commonInputClass = "p-1.5 sm:p-2 aurora-input text-sm disabled:opacity-50";
   const commonButtonClass = "p-1.5 sm:p-2 text-sm font-medium rounded-md transition-shadow focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-black disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap";
 
   const showGenericStartButton = !isCharacterMode && !isAutoSendingActive && !isWaitingForErrorRetry;
 
   return (
-    <div className="mx-2 mt-2 p-2 rounded-xl border border-border bg-black/10 backdrop-blur-sm space-y-2 shadow-sm">
+    <div className="mx-2 mt-2 p-2 rounded-xl border border-[var(--aurora-border)] bg-black/10 backdrop-blur-sm space-y-2 shadow-sm">
       <div className="flex items-center gap-2">
         <input
           type="text"

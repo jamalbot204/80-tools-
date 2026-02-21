@@ -1,4 +1,3 @@
-
 import React, { memo, useCallback, useRef } from 'react';
 import { useApiKeyStore } from '../../store/useApiKeyStore.ts';
 import { useConfirmationUI } from '../../store/ui/useConfirmationUI.ts';
@@ -32,11 +31,11 @@ const ApiKeyItem: React.FC<{
       onDragEnter={(e) => onDragEnter(e, index)}
       onDragEnd={onDragEnd}
       onDragOver={(e) => e.preventDefault()}
-      className={`relative p-3 mb-3 rounded-r-xl rounded-l-md border border-border border-l-4 border-l-yellow-500 bg-gradient-to-r from-yellow-500/5 to-transparent flex flex-col sm:flex-row items-center gap-3 cursor-move group transition-all hover:bg-surface-hover ${isFirst ? 'ring-1 ring-yellow-500/30' : ''}`}
+      className={`relative p-3 mb-3 rounded-r-xl rounded-l-md border border-white/10 border-l-4 border-l-yellow-500 bg-gradient-to-r from-yellow-500/5 to-transparent flex flex-col sm:flex-row items-center gap-3 cursor-move group transition-all hover:bg-white/5 ${isFirst ? 'ring-1 ring-yellow-500/30' : ''}`}
     >
       {/* Drag Handle & Active Indicator */}
       <div className="flex items-center self-start sm:self-center">
-        <div className="cursor-grab active:cursor-grabbing p-1 text-text-secondary hover:text-text-primary flex-shrink-0">
+        <div className="cursor-grab active:cursor-grabbing p-1 text-gray-500 hover:text-gray-300 flex-shrink-0">
             <GripVerticalIcon className="w-5 h-5" />
         </div>
         <div className="w-6 h-6 flex items-center justify-center ml-1">
@@ -45,7 +44,7 @@ const ApiKeyItem: React.FC<{
                     <CheckIcon className="w-4 h-4" />
                 </div>
             ) : (
-                <div className="text-text-secondary">
+                <div className="text-gray-600">
                     <KeyIcon className="w-4 h-4" />
                 </div>
             )}
@@ -59,7 +58,7 @@ const ApiKeyItem: React.FC<{
             value={apiKey.name}
             onChange={(e) => onUpdate(apiKey.id, e.target.value, apiKey.value)}
             placeholder="Key Name"
-            className="col-span-1 p-2 bg-input-bg border border-border rounded text-sm text-text-primary placeholder-text-secondary focus:border-yellow-500/50 focus:ring-1 focus:ring-yellow-500/50"
+            className="col-span-1 p-2 bg-black/20 border border-white/10 rounded text-sm text-yellow-100 placeholder-gray-500 focus:border-yellow-500/50 focus:ring-1 focus:ring-yellow-500/50"
             aria-label="API Key Name"
             onMouseDown={(e) => e.stopPropagation()} 
         />
@@ -68,7 +67,7 @@ const ApiKeyItem: React.FC<{
             value={apiKey.value}
             onChange={(e) => onUpdate(apiKey.id, apiKey.name, e.target.value)}
             placeholder="Paste API Key Value"
-            className="col-span-1 sm:col-span-2 p-2 bg-input-bg border border-border rounded text-sm text-text-primary font-mono placeholder-text-secondary focus:border-yellow-500/50 focus:ring-1 focus:ring-yellow-500/50"
+            className="col-span-1 sm:col-span-2 p-2 bg-black/20 border border-white/10 rounded text-sm text-gray-300 font-mono placeholder-gray-500 focus:border-yellow-500/50 focus:ring-1 focus:ring-yellow-500/50"
             aria-label="API Key Value"
             onMouseDown={(e) => e.stopPropagation()}
         />
@@ -80,7 +79,7 @@ const ApiKeyItem: React.FC<{
             onClick={handleMoveToTop} 
             disabled={isFirst} 
             title="Set as Active (Move to Top)" 
-            className="p-2 text-text-secondary hover:text-yellow-400 bg-surface-hover hover:bg-yellow-500/10 rounded-md disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+            className="p-2 text-gray-400 hover:text-yellow-400 bg-white/5 hover:bg-yellow-500/10 rounded-md disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
             onMouseDown={(e) => e.stopPropagation()}
         >
             <ChevronDoubleUpIcon className="w-4 h-4" />
@@ -88,7 +87,7 @@ const ApiKeyItem: React.FC<{
         <button 
             onClick={handleDeleteClick} 
             title="Delete Key" 
-            className="p-2 text-text-secondary hover:text-red-400 bg-surface-hover hover:bg-red-500/10 rounded-md transition-colors"
+            className="p-2 text-gray-400 hover:text-red-400 bg-white/5 hover:bg-red-500/10 rounded-md transition-colors"
             onMouseDown={(e) => e.stopPropagation()}
         >
             <TrashIcon className="w-4 h-4" />
@@ -168,10 +167,10 @@ const ApiKeyManager: React.FC = memo(() => {
           />
         ))}
         {apiKeys.length === 0 && (
-            <div className="p-8 text-center border-2 border-dashed border-border rounded-lg">
-                <KeyIcon className="w-10 h-10 text-text-secondary mx-auto mb-3" />
-                <p className="text-sm text-text-secondary">No API keys found.</p>
-                <p className="text-xs text-text-secondary">Add a key to start chatting.</p>
+            <div className="p-8 text-center border-2 border-dashed border-gray-700 rounded-lg">
+                <KeyIcon className="w-10 h-10 text-gray-600 mx-auto mb-3" />
+                <p className="text-sm text-gray-400">No API keys found.</p>
+                <p className="text-xs text-gray-500">Add a key to start chatting.</p>
             </div>
         )}
       </div>
@@ -180,7 +179,7 @@ const ApiKeyManager: React.FC = memo(() => {
         <button onClick={addApiKey} className="flex items-center px-4 py-2 text-sm font-medium text-white bg-yellow-600/80 rounded-md transition-shadow hover:shadow-[0_0_12px_2px_rgba(234,179,8,0.6)]">
           <PlusIcon className="w-4 h-4 mr-2" /> Add API Key
         </button>
-        <button onClick={toggleKeyVisibility} title={isKeyVisible ? "Hide Keys" : "Show Keys"} className="p-2 text-text-secondary bg-surface-hover rounded-md hover:text-text-primary border border-border hover:bg-surface">
+        <button onClick={toggleKeyVisibility} title={isKeyVisible ? "Hide Keys" : "Show Keys"} className="p-2 text-gray-300 bg-white/5 rounded-md hover:text-white border border-white/10 hover:bg-white/10">
           {isKeyVisible ? <EyeOffIcon className="w-5 h-5" /> : <EyeIcon className="w-5 h-5" />}
         </button>
         <button 
@@ -189,7 +188,7 @@ const ApiKeyManager: React.FC = memo(() => {
           className={`flex items-center px-4 py-2 text-sm font-medium rounded-md transition-all border disabled:opacity-50 ml-auto ${
             isRotationEnabled 
               ? 'bg-green-600/20 text-green-300 border-green-500/30 hover:bg-green-600/30' 
-              : 'bg-surface-hover text-text-secondary border-border hover:text-text-primary'
+              : 'bg-white/5 text-gray-400 border-white/10 hover:text-white'
           }`}
           disabled={apiKeys.length < 2}
         >

@@ -1,3 +1,4 @@
+
 import React, { useEffect, memo, useCallback } from 'react';
 import { useSettingsUI } from '../../store/ui/useSettingsUI.ts';
 import { useActiveChatStore } from '../../store/useActiveChatStore.ts';
@@ -43,8 +44,6 @@ const ArchiverModal: React.FC = memo(() => {
         saveGeneratedChaptersToStory,
         retryChapterGeneration
     } = useArchiverStore();
-
-    const inputClasses = "bg-input-bg border border-border text-text-primary rounded-input focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-text-secondary/50";
 
     // Initial Setup - Load from Settings first, then fallback
     useEffect(() => {
@@ -255,7 +254,7 @@ const ArchiverModal: React.FC = memo(() => {
                                 value={userName} 
                                 onChange={(e) => setNames(e.target.value, charName)}
                                 onBlur={handleSaveConfig}
-                                className={`w-full p-2 ${inputClasses} text-sm`}
+                                className="w-full p-2 aurora-input text-sm"
                             />
                         </div>
                         <div>
@@ -265,7 +264,7 @@ const ArchiverModal: React.FC = memo(() => {
                                 value={charName} 
                                 onChange={(e) => setNames(userName, e.target.value)}
                                 onBlur={handleSaveConfig}
-                                className={`w-full p-2 ${inputClasses} text-sm`}
+                                className="w-full p-2 aurora-input text-sm"
                             />
                         </div>
                         <div className="col-span-2">
@@ -275,10 +274,10 @@ const ArchiverModal: React.FC = memo(() => {
                              <select 
                                 value={selectedModel}
                                 onChange={(e) => setModel(e.target.value)}
-                                className={`w-full p-2 ${inputClasses} text-sm`}
+                                className="w-full p-2 aurora-select text-sm border-indigo-500/30 focus:border-indigo-500 rounded"
                              >
                                 {MODEL_DEFINITIONS.map(m => (
-                                    <option key={m.id} value={m.id} className="bg-surface">{m.name}</option>
+                                    <option key={m.id} value={m.id}>{m.name}</option>
                                 ))}
                              </select>
                         </div>
@@ -353,10 +352,10 @@ const ArchiverModal: React.FC = memo(() => {
                         <select
                             value={selectedModel}
                             onChange={(e) => setModel(e.target.value)}
-                            className={`w-full p-2 ${inputClasses} text-sm border-amber-500/30 focus:border-amber-500`}
+                            className="w-full p-2 aurora-select text-sm border-amber-500/30 focus:border-amber-500 rounded bg-black/40 text-gray-200"
                         >
                             {MODEL_DEFINITIONS.map(m => (
-                                <option key={m.id} value={m.id} className="bg-surface">{m.name}</option>
+                                <option key={m.id} value={m.id}>{m.name}</option>
                             ))}
                         </select>
                         <p className="text-[10px] text-amber-400/60 mt-1">

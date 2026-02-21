@@ -21,8 +21,6 @@ const MoveMessagesModal: React.FC = memo(() => {
     const [selectedTargetId, setSelectedTargetId] = useState<string | null>(null);
     const [isMoving, setIsMoving] = useState(false);
 
-    const inputClasses = "bg-input-bg border border-border text-text-primary rounded-input focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-text-secondary/50";
-
     useEffect(() => {
         if (isMoveMessagesModalOpen) {
             setSearchTerm('');
@@ -54,14 +52,14 @@ const MoveMessagesModal: React.FC = memo(() => {
             <button 
                 onClick={closeMoveMessagesModal} 
                 disabled={isMoving}
-                className="px-5 py-2.5 text-sm font-bold text-text-secondary bg-surface-hover rounded-xl hover:bg-surface-active disabled:opacity-60 transition-colors"
+                className="px-4 py-2 text-sm font-medium text-gray-300 bg-white/5 rounded hover:bg-white/10 disabled:opacity-60"
             >
                 {t.cancel}
             </button>
             <button 
                 onClick={handleConfirm}
                 disabled={!selectedTargetId || isMoving}
-                className="px-6 py-2.5 text-sm font-bold text-white bg-blue-600/80 rounded-xl hover:bg-blue-500 hover:shadow-lg disabled:opacity-50 flex items-center transition-all shadow-blue-900/20"
+                className="px-4 py-2 text-sm font-medium text-white bg-blue-600/80 rounded hover:bg-blue-500 hover:shadow-lg disabled:opacity-50 flex items-center"
             >
                 {isMoving ? (
                     <span className="animate-pulse">Copying...</span>
@@ -85,7 +83,7 @@ const MoveMessagesModal: React.FC = memo(() => {
             maxWidth="sm:max-w-lg"
         >
             <div className="space-y-4">
-                <p className="text-sm text-text-secondary leading-relaxed">
+                <p className="text-sm text-gray-400">
                     Select a destination chat to copy the <strong>{selectedMessageIds.length}</strong> selected message(s) to. 
                     They will appear at the end of the target chat history.
                 </p>
@@ -93,15 +91,15 @@ const MoveMessagesModal: React.FC = memo(() => {
                 <input
                     type="text"
                     placeholder="Search chats..."
-                    className={`w-full p-2.5 ${inputClasses} text-sm border-blue-500/30 focus:border-blue-500`}
+                    className="w-full p-2.5 aurora-input text-sm border-blue-500/30 focus:border-blue-500"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     autoFocus
                 />
 
-                <div className="max-h-60 overflow-y-auto border border-border rounded-xl bg-black/20 p-1 custom-scrollbar">
+                <div className="max-h-60 overflow-y-auto border border-[var(--aurora-border)] rounded-md bg-black/20 p-1 custom-scrollbar">
                     {filteredChats.length === 0 ? (
-                        <p className="text-center text-text-secondary py-6 italic text-sm">No other chats found.</p>
+                        <p className="text-center text-gray-500 py-6 italic text-sm">No other chats found.</p>
                     ) : (
                         <div className="space-y-1">
                             {filteredChats.map(chat => {
@@ -110,16 +108,16 @@ const MoveMessagesModal: React.FC = memo(() => {
                                     <div 
                                         key={chat.id}
                                         onClick={() => setSelectedTargetId(chat.id)}
-                                        className={`flex items-center p-2.5 rounded-lg cursor-pointer transition-all border ${isSelected ? 'bg-blue-600/20 border-blue-500/50 shadow-md' : 'hover:bg-surface-hover border-transparent'}`}
+                                        className={`flex items-center p-2 rounded cursor-pointer transition-colors ${isSelected ? 'bg-blue-600/20 border border-blue-500/50' : 'hover:bg-white/5 border border-transparent'}`}
                                     >
                                         <div className="flex-grow min-w-0">
                                             <div className="flex items-center">
-                                                <p className={`text-sm truncate font-bold ${isSelected ? 'text-blue-300' : 'text-text-primary'}`}>
+                                                <p className={`text-sm truncate font-medium ${isSelected ? 'text-blue-100' : 'text-gray-300'}`}>
                                                     {chat.title}
                                                 </p>
-                                                {chat.isCharacterModeActive && <UsersIcon className="w-3.5 h-3.5 ml-2 text-fuchsia-400 flex-shrink-0" />}
+                                                {chat.isCharacterModeActive && <UsersIcon className="w-3 h-3 ml-2 text-fuchsia-400 flex-shrink-0" />}
                                             </div>
-                                            <p className="text-[10px] text-text-secondary truncate mt-0.5 opacity-60">
+                                            <p className="text-[10px] text-gray-500 truncate">
                                                 Last updated: {new Date(chat.lastUpdatedAt).toLocaleDateString()}
                                             </p>
                                         </div>

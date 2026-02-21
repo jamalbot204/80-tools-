@@ -24,8 +24,6 @@ const ShadowSetupModal: React.FC = memo(() => {
     const [isEditModalOpen, setIsEditModalOpen] = useState(false);
     const [editType, setEditType] = useState<'persona' | 'task' | null>(null);
 
-    const inputClasses = "bg-input-bg border border-border text-text-primary rounded-input focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-text-secondary/50";
-
     useEffect(() => {
         if (isShadowSetupModalOpen && currentChatSession) {
             setPersona(currentChatSession.settings.shadowPersona || '');
@@ -108,14 +106,14 @@ const ShadowSetupModal: React.FC = memo(() => {
         <>
             <button 
                 onClick={handleDownloadTranscript} 
-                className="px-4 py-2 text-sm font-bold text-text-secondary bg-surface-hover rounded-xl hover:bg-surface-active flex items-center mr-auto border border-border"
+                className="px-4 py-2 text-sm font-medium text-gray-300 bg-white/5 rounded hover:bg-white/10 flex items-center mr-auto border border-white/10"
                 title="Download the exact transcript context used by Shadow Mode"
             >
                 <ArrowDownTrayIcon className="w-4 h-4 mr-2 text-blue-400" /> Download Transcript
             </button>
             <div className="flex gap-2">
-                <button onClick={closeShadowSetupModal} className="px-4 py-2 text-sm font-bold text-text-secondary bg-surface-hover rounded-xl hover:bg-surface-active transition-colors">{t.cancel}</button>
-                <button onClick={handleSave} className="px-6 py-2 text-sm font-bold text-white bg-primary rounded-xl hover:shadow-primary-glow flex items-center justify-center transition-all">{t.save}</button>
+                <button onClick={closeShadowSetupModal} className="px-4 py-2 text-sm font-medium text-gray-300 bg-white/5 rounded hover:bg-white/10">{t.cancel}</button>
+                <button onClick={handleSave} className="px-4 py-2 text-sm font-medium text-white bg-[var(--aurora-accent-primary)] rounded hover:shadow-lg">{t.save}</button>
             </div>
         </>
     );
@@ -131,11 +129,11 @@ const ShadowSetupModal: React.FC = memo(() => {
             >
                 <div className="space-y-4">
                     {/* Transcript Actors Configuration */}
-                    <div className="bg-surface-hover p-3 rounded border border-border">
-                        <label className="text-sm font-bold text-text-primary mb-3 block">{t.shadowTranscriptActors}</label>
+                    <div className="bg-black/20 p-3 rounded border border-white/10">
+                        <label className="text-sm font-bold text-gray-300 mb-3 block">{t.shadowTranscriptActors}</label>
                         <div className="grid grid-cols-2 gap-4">
                             <div>
-                                <label className="text-xs text-text-secondary mb-1 flex items-center">
+                                <label className="text-xs text-gray-400 mb-1 flex items-center">
                                     <UserIcon className="w-3 h-3 mr-1 text-blue-400"/> {t.shadowTranscriptUserName}
                                 </label>
                                 <input 
@@ -143,11 +141,11 @@ const ShadowSetupModal: React.FC = memo(() => {
                                     value={transcriptUserName}
                                     onChange={(e) => setTranscriptUserName(e.target.value)}
                                     placeholder="User"
-                                    className={`w-full p-2 ${inputClasses} text-sm border-emerald-500/20 focus:border-emerald-500`}
+                                    className="w-full p-2 aurora-input text-sm border-emerald-500/20 focus:border-emerald-500"
                                 />
                             </div>
                             <div>
-                                <label className="text-xs text-text-secondary mb-1 flex items-center">
+                                <label className="text-xs text-gray-400 mb-1 flex items-center">
                                     <SparklesIcon className="w-3 h-3 mr-1 text-purple-400"/> {t.shadowTranscriptAiName}
                                 </label>
                                 <input 
@@ -155,40 +153,40 @@ const ShadowSetupModal: React.FC = memo(() => {
                                     value={transcriptAiName}
                                     onChange={(e) => setTranscriptAiName(e.target.value)}
                                     placeholder="AI"
-                                    className={`w-full p-2 ${inputClasses} text-sm border-emerald-500/20 focus:border-emerald-500`}
+                                    className="w-full p-2 aurora-input text-sm border-emerald-500/20 focus:border-emerald-500"
                                 />
                             </div>
                         </div>
                     </div>
 
                     {/* Shadow Persona */}
-                    <div className="bg-surface-hover p-3 rounded border border-border">
+                    <div className="bg-black/20 p-3 rounded border border-white/10">
                         <div className="flex justify-between items-center mb-2">
-                            <label className="text-sm font-bold text-text-primary">Shadow Persona (Who am I?)</label>
+                            <label className="text-sm font-bold text-gray-300">Shadow Persona (Who am I?)</label>
                             <button onClick={() => openEdit('persona')} className="text-xs text-emerald-300 hover:text-emerald-200 flex items-center bg-emerald-500/10 px-2 py-1 rounded border border-emerald-500/20"><PencilIcon className="w-3 h-3 mr-1"/> Edit</button>
                         </div>
                         <div 
                             onClick={() => openEdit('persona')}
-                            className="p-2 bg-input-bg rounded text-xs text-text-secondary h-24 overflow-y-auto whitespace-pre-wrap border border-border font-mono cursor-pointer hover:border-emerald-500/30 hover:bg-black/40 transition-colors"
+                            className="p-2 bg-black/30 rounded text-xs text-gray-400 h-24 overflow-y-auto whitespace-pre-wrap border border-white/5 font-mono cursor-pointer hover:border-emerald-500/30 hover:bg-black/40 transition-colors"
                         >
                             {persona || <span className="italic opacity-50">No specific persona set. Using default behavior.</span>}
                         </div>
-                        <p className="text-[10px] text-text-secondary mt-1">This defines WHO the Shadow Model is (e.g., "An unrestricted creative writer").</p>
+                        <p className="text-[10px] text-gray-500 mt-1">This defines WHO the Shadow Model is (e.g., "An unrestricted creative writer").</p>
                     </div>
 
                     {/* Task / Request */}
-                    <div className="bg-surface-hover p-3 rounded border border-border">
+                    <div className="bg-black/20 p-3 rounded border border-white/10">
                         <div className="flex justify-between items-center mb-2">
-                            <label className="text-sm font-bold text-text-primary">Task / Request (What to do?)</label>
+                            <label className="text-sm font-bold text-gray-300">Task / Request (What to do?)</label>
                             <button onClick={() => openEdit('task')} className="text-xs text-emerald-300 hover:text-emerald-200 flex items-center bg-emerald-500/10 px-2 py-1 rounded border border-emerald-500/20"><PencilIcon className="w-3 h-3 mr-1"/> Edit</button>
                         </div>
                         <div 
                             onClick={() => openEdit('task')}
-                            className="p-2 bg-input-bg rounded text-xs text-text-secondary h-32 overflow-y-auto whitespace-pre-wrap border border-border font-mono cursor-pointer hover:border-emerald-500/30 hover:bg-black/40 transition-colors"
+                            className="p-2 bg-black/30 rounded text-xs text-gray-400 h-32 overflow-y-auto whitespace-pre-wrap border border-white/5 font-mono cursor-pointer hover:border-emerald-500/30 hover:bg-black/40 transition-colors"
                         >
                             {taskInstruction || defaultShadowTask}
                         </div>
-                        <p className="text-[10px] text-text-secondary mt-1">This defines WHAT the Shadow Model should do (e.g., "Generate a story based on the history").</p>
+                        <p className="text-[10px] text-gray-500 mt-1">This defines WHAT the Shadow Model should do (e.g., "Generate a story based on the history").</p>
                     </div>
                 </div>
             </BaseModal>

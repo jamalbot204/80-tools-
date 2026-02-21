@@ -97,11 +97,11 @@ const ChatHeader: React.FC<ChatHeaderProps> = memo(({ isReorderingActive, toggle
     };
 
     return (
-        <header className="sticky top-0 z-20 flex items-center justify-between px-4 py-3 bg-surface/90 backdrop-blur-xl border-b border-border shadow-sm transition-all duration-300">
+        <header className="sticky top-0 z-20 flex items-center justify-between px-4 py-3 bg-[rgba(13,15,24,0.6)] backdrop-blur-xl border-b border-white/5 shadow-sm transition-all duration-300">
             <div className="flex items-center gap-3 overflow-hidden">
                 <button 
                     onClick={toggleSidebar} 
-                    className="p-2 text-text-secondary hover:text-text-primary bg-surface-hover hover:bg-surface rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-border" 
+                    className="p-2 text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-white/20" 
                     title={isSidebarOpen ? "Hide Sidebar" : "Show Sidebar"} 
                     aria-label={isSidebarOpen ? "Hide Sidebar" : "Show Sidebar"}
                 >
@@ -109,7 +109,7 @@ const ChatHeader: React.FC<ChatHeaderProps> = memo(({ isReorderingActive, toggle
                 </button>
                 
                 <div className="flex flex-col min-w-0">
-                    <h1 className="text-sm sm:text-base font-bold text-text-primary truncate flex items-center gap-2 tracking-tight">
+                    <h1 className="text-sm sm:text-base font-bold text-white truncate flex items-center gap-2 tracking-tight">
                         {currentChatSession ? currentChatSession.title : t.chatInterface}
                         {isCharacterMode && <UsersIcon className="w-4 h-4 text-fuchsia-400 flex-shrink-0" />}
                     </h1>
@@ -119,7 +119,7 @@ const ChatHeader: React.FC<ChatHeaderProps> = memo(({ isReorderingActive, toggle
                                 <button 
                                     ref={modelButtonRef}
                                     onClick={() => setIsModelMenuOpen(!isModelMenuOpen)}
-                                    className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium border uppercase tracking-wider shadow-[0_0_10px_-3px_rgba(0,0,0,0.3)] transition-all hover:bg-surface-hover cursor-pointer ${
+                                    className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium border uppercase tracking-wider shadow-[0_0_10px_-3px_rgba(0,0,0,0.3)] transition-all hover:bg-white/5 cursor-pointer ${
                                         isCharacterMode 
                                             ? 'bg-gradient-to-r from-fuchsia-500/10 to-purple-500/10 border-fuchsia-500/20 text-fuchsia-300' 
                                             : 'bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border-blue-500/20 text-cyan-300'
@@ -135,7 +135,7 @@ const ChatHeader: React.FC<ChatHeaderProps> = memo(({ isReorderingActive, toggle
                             {isModelMenuOpen && createPortal(
                                 <div 
                                     ref={modelMenuRef}
-                                    className="fixed w-56 bg-surface border border-border rounded-lg shadow-xl p-1 flex flex-col gap-0.5 backdrop-blur-md z-[100] animate-fade-in"
+                                    className="fixed w-56 aurora-panel rounded-lg shadow-xl p-1 flex flex-col gap-0.5 border border-white/10 bg-[rgba(20,20,20,0.95)] backdrop-blur-md z-[100] animate-fade-in"
                                     style={{ 
                                         top: menuPosition.top, 
                                         left: menuPosition.left,
@@ -143,7 +143,7 @@ const ChatHeader: React.FC<ChatHeaderProps> = memo(({ isReorderingActive, toggle
                                         maxWidth: 'calc(100vw - 20px)'
                                     }}
                                 >
-                                    <div className="px-2 py-1.5 text-[10px] font-bold text-text-secondary uppercase tracking-widest border-b border-border mb-1">
+                                    <div className="px-2 py-1.5 text-[10px] font-bold text-gray-500 uppercase tracking-widest border-b border-white/5 mb-1">
                                         Select Model
                                     </div>
                                     <div className="max-h-60 overflow-y-auto custom-scrollbar flex flex-col gap-0.5">
@@ -153,8 +153,8 @@ const ChatHeader: React.FC<ChatHeaderProps> = memo(({ isReorderingActive, toggle
                                                 onClick={() => handleModelSelect(def.id)}
                                                 className={`text-left px-3 py-2 text-xs rounded-md transition-colors flex justify-between items-center ${
                                                     currentChatSession.model === def.id 
-                                                        ? 'bg-primary text-text-onAccent font-medium shadow-md' 
-                                                        : 'text-text-secondary hover:text-text-primary hover:bg-surface-hover'
+                                                        ? 'bg-[var(--aurora-accent-primary)] text-white font-medium shadow-md' 
+                                                        : 'text-gray-300 hover:text-white hover:bg-white/10'
                                                 }`}
                                             >
                                                 <span className="truncate mr-2">{def.name}</span>
@@ -177,11 +177,11 @@ const ChatHeader: React.FC<ChatHeaderProps> = memo(({ isReorderingActive, toggle
                             <ManualSaveButton 
                                 onManualSave={handleManualSave} 
                                 disabled={!currentChatSession || isLoading} 
-                                className="p-2 text-text-secondary hover:text-green-300 hover:bg-green-500/10 rounded-lg transition-all"
+                                className="p-2 text-gray-400 hover:text-green-300 hover:bg-green-500/10 rounded-lg transition-all"
                             />
                             <button
                                 onClick={clearCacheAndReload}
-                                className="p-2 text-text-secondary hover:text-cyan-300 hover:bg-cyan-500/10 rounded-lg transition-all"
+                                className="p-2 text-gray-400 hover:text-cyan-300 hover:bg-cyan-500/10 rounded-lg transition-all"
                                 title={t.hardReload}
                                 aria-label={t.hardReload}
                             >
@@ -189,7 +189,7 @@ const ChatHeader: React.FC<ChatHeaderProps> = memo(({ isReorderingActive, toggle
                             </button>
                         </div>
 
-                        <div className="w-px h-4 bg-border mx-1"></div>
+                        <div className="w-px h-4 bg-white/10 mx-1"></div>
 
                         <div className="flex items-center gap-1">
                             <button 
@@ -197,7 +197,7 @@ const ChatHeader: React.FC<ChatHeaderProps> = memo(({ isReorderingActive, toggle
                                 className={`p-2 rounded-lg transition-all ${
                                     isSelectionModeActive 
                                         ? 'bg-blue-500/20 text-blue-300 shadow-[0_0_10px_rgba(59,130,246,0.3)]' 
-                                        : 'text-text-secondary hover:text-text-primary hover:bg-surface-hover'
+                                        : 'text-gray-400 hover:text-white hover:bg-white/5'
                                 }`} 
                                 title={isSelectionModeActive ? t.done : t.selectMultiple} 
                                 aria-label={isSelectionModeActive ? t.done : t.selectMultiple}
@@ -212,7 +212,7 @@ const ChatHeader: React.FC<ChatHeaderProps> = memo(({ isReorderingActive, toggle
                                     className={`p-2 rounded-lg transition-all ${
                                         isFavoritesOpen 
                                             ? 'bg-yellow-500/20 text-yellow-300 shadow-[0_0_10px_rgba(234,179,8,0.3)]' 
-                                            : 'text-text-secondary hover:text-yellow-300 hover:bg-yellow-500/10'
+                                            : 'text-gray-400 hover:text-yellow-300 hover:bg-yellow-500/10'
                                     }`}
                                     title={t.viewFavorites}
                                     aria-label={t.viewFavorites}
@@ -235,14 +235,14 @@ const ChatHeader: React.FC<ChatHeaderProps> = memo(({ isReorderingActive, toggle
 
                         {isCharacterMode && (
                             <>
-                                <div className="w-px h-4 bg-border mx-1"></div>
+                                <div className="w-px h-4 bg-white/10 mx-1"></div>
                                 <div className="flex items-center gap-1">
                                     <button 
                                         onClick={toggleReordering} 
                                         className={`p-2 rounded-lg transition-all ${
                                             isReorderingActive 
                                                 ? 'bg-green-500/20 text-green-300 shadow-[0_0_10px_rgba(34,197,94,0.3)]' 
-                                                : 'text-text-secondary hover:text-text-primary hover:bg-surface-hover'
+                                                : 'text-gray-400 hover:text-white hover:bg-white/5'
                                         }`} 
                                         title={isReorderingActive ? t.done : t.editOrder}
                                     >

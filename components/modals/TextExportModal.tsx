@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useMemo, memo, useCallback } from 'react';
 import { useSettingsUI } from '../../store/ui/useSettingsUI.ts';
 import { useChatListStore } from '../../store/useChatListStore.ts';
@@ -62,7 +61,7 @@ const TextExportModal: React.FC = memo(() => {
         <button
             onClick={closeTextExportModal}
             disabled={areButtonsDisabled}
-            className="px-4 py-2 text-sm font-medium text-text-secondary bg-surface-hover rounded-md transition-shadow hover:bg-surface disabled:opacity-60"
+            className="px-4 py-2 text-sm font-medium text-gray-300 bg-white/5 rounded-md transition-shadow hover:shadow-[0_0_12px_2px_rgba(255,255,255,0.2)] disabled:opacity-60"
         >
             {t.cancel}
         </button>
@@ -91,19 +90,19 @@ const TextExportModal: React.FC = memo(() => {
         maxWidth="sm:max-w-lg"
     >
         <div className="space-y-4">
-            <p className="text-sm text-text-secondary">
+            <p className="text-sm text-gray-400">
                 {t.exportTxtBatchDesc}
             </p>
 
             {/* Chat Selection Card - Amber */}
-            <div className="relative p-4 rounded-r-xl rounded-l-md border border-border border-l-4 border-l-amber-500 bg-gradient-to-r from-amber-500/5 to-transparent">
+            <div className="relative p-4 rounded-r-xl rounded-l-md border border-white/10 border-l-4 border-l-amber-500 bg-gradient-to-r from-amber-500/5 to-transparent">
                 <div className="flex items-center justify-between mb-3">
                     <h4 className="text-sm font-bold text-amber-400 uppercase tracking-wider">
                         {t.selectChatsToExport}
                     </h4>
                     <div className="space-x-2">
                         <button onClick={handleSelectAllChats} className="text-[10px] bg-amber-500/10 text-amber-300 px-2 py-1 rounded hover:bg-amber-500/20 disabled:opacity-50" disabled={filteredSessions.length === 0}>{t.selectAll}</button>
-                        <button onClick={handleDeselectAllChats} className="text-[10px] bg-surface-hover text-text-secondary px-2 py-1 rounded hover:bg-surface disabled:opacity-50" disabled={selectedChatIds.length === 0}>{t.deselectAll}</button>
+                        <button onClick={handleDeselectAllChats} className="text-[10px] bg-white/5 text-gray-400 px-2 py-1 rounded hover:bg-white/10 disabled:opacity-50" disabled={selectedChatIds.length === 0}>{t.deselectAll}</button>
                     </div>
                 </div>
                 
@@ -116,27 +115,27 @@ const TextExportModal: React.FC = memo(() => {
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     />
-                    <div className="max-h-64 overflow-y-auto border border-border rounded-md p-1 space-y-1 bg-surface-hover/50 custom-scrollbar">
+                    <div className="max-h-64 overflow-y-auto border border-[var(--aurora-border)] rounded-md p-1 space-y-1 bg-black/20 custom-scrollbar">
                     {filteredSessions.map(session => (
-                        <div key={session.id} className={`flex items-center p-1.5 rounded-md cursor-pointer transition-colors ${selectedChatIds.includes(session.id) ? 'bg-amber-500/10' : 'hover:bg-surface'}`} onClick={() => handleChatSelectionChange(session.id)}>
+                        <div key={session.id} className={`flex items-center p-1.5 rounded-md cursor-pointer transition-colors ${selectedChatIds.includes(session.id) ? 'bg-amber-500/10' : 'hover:bg-white/5'}`} onClick={() => handleChatSelectionChange(session.id)}>
                         <input
                             type="checkbox"
                             checked={selectedChatIds.includes(session.id)}
                             readOnly
-                            className="h-4 w-4 text-amber-500 bg-input-bg border-border rounded focus:ring-amber-500 focus:ring-offset-black"
+                            className="h-4 w-4 text-amber-500 bg-black/30 border-white/20 rounded focus:ring-amber-500 focus:ring-offset-black"
                         />
-                        <label className="ltr:ml-2 rtl:mr-2 text-sm text-text-primary truncate cursor-pointer flex items-center flex-grow">
+                        <label className="ltr:ml-2 rtl:mr-2 text-sm text-gray-300 truncate cursor-pointer flex items-center flex-grow">
                             {session.isCharacterModeActive && <UsersIcon className="w-3.5 h-3.5 ltr:mr-1.5 rtl:ml-1.5 text-purple-400 flex-shrink-0"/>}
                             {session.title}
                         </label>
                         </div>
                     ))}
-                    {filteredSessions.length === 0 && <p className="text-sm text-text-secondary italic text-center py-2">No chats match.</p>}
+                    {filteredSessions.length === 0 && <p className="text-sm text-gray-500 italic text-center py-2">No chats match.</p>}
                     </div>
-                    <p className="text-xs text-text-secondary mt-2 text-right">{selectedChatIds.length} of {filteredSessions.length} chat(s) selected.</p>
+                    <p className="text-xs text-gray-400 mt-2 text-right">{selectedChatIds.length} of {filteredSessions.length} chat(s) selected.</p>
                 </>
                 ) : (
-                <p className="text-sm text-text-secondary italic">{t.noChats}</p>
+                <p className="text-sm text-gray-500 italic">{t.noChats}</p>
                 )}
             </div>
         </div>

@@ -1,4 +1,3 @@
-
 import React, { memo, useCallback, useState, useMemo, useEffect } from 'react';
 import { AttachmentWithContext, ChatMessageRole } from '../../types.ts';
 import { CloseIcon, DocumentIcon, PlayCircleIcon, ArrowUturnLeftIcon, UserIcon, SparklesIcon, ArrowPathIcon } from '../common/Icons.tsx';
@@ -15,7 +14,7 @@ interface ChatAttachmentsModalProps {
   chatTitle: string;
   onClose: () => void;
   onGoToMessage: (messageId: string) => void;
-  autoHighlightRefresh?: boolean; 
+  autoHighlightRefresh?: boolean; // NEW PROP
 }
 
 const ChatAttachmentsModal: React.FC<ChatAttachmentsModalProps> = memo(({
@@ -106,27 +105,27 @@ const ChatAttachmentsModal: React.FC<ChatAttachmentsModalProps> = memo(({
 
   return (
     <div
-      className="fixed inset-0 bg-black/70 z-50 flex justify-center items-center p-4 backdrop-blur-md transition-opacity duration-300"
+      className="fixed inset-0 bg-black/60 z-50 flex justify-center items-center p-4 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-labelledby="chat-attachments-modal-title"
       onClick={onClose}
     >
       <div 
-        className="bg-surface border border-border text-text-primary rounded-3xl shadow-aurora-lg w-full sm:max-w-2xl max-h-[90vh] flex flex-col relative overflow-hidden animate-modal-open"
+        className="aurora-panel p-0 rounded-lg shadow-2xl w-full sm:max-w-2xl max-h-[90vh] flex flex-col text-gray-200 relative overflow-hidden"
         onClick={e => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-5 flex justify-between items-center bg-surface-hover/50 border-b border-border">
+        <div className="p-5 flex justify-between items-center bg-[rgba(13,15,24,0.3)] border-b border-[var(--aurora-border)]">
           <div className="flex items-center space-x-3 min-w-0">
-            <h2 id="chat-attachments-modal-title" className="text-xl font-bold text-text-primary truncate flex items-center tracking-tight">
-                <DocumentIcon className="w-6 h-6 mr-3 text-orange-400" />
+            <h2 id="chat-attachments-modal-title" className="text-lg font-semibold text-gray-100 truncate flex items-center">
+                <DocumentIcon className="w-5 h-5 mr-2 text-orange-400" />
                 {t.attachmentsIn} "{chatTitle}"
             </h2>
             <button
               onClick={handleRefreshAll}
               disabled={areButtonsDisabled || isRefreshingAll || isLoading || !hasRefreshableAttachments}
-              className={`relative p-2 text-blue-300 bg-blue-500/10 rounded-full transition-all hover:bg-blue-500/20 hover:text-blue-200 disabled:opacity-50 disabled:cursor-not-allowed border border-blue-500/20 ${autoHighlightRefresh && !isRefreshingAll ? 'ring-2 ring-blue-400/50 shadow-[0_0_15px_rgba(59,130,246,0.5)]' : ''}`}
+              className={`relative p-1.5 text-blue-300 bg-blue-500/10 rounded-full transition-all hover:bg-blue-500/20 hover:text-blue-200 disabled:opacity-50 disabled:cursor-not-allowed border border-blue-500/20 ${autoHighlightRefresh && !isRefreshingAll ? 'ring-2 ring-blue-400/50 shadow-[0_0_15px_rgba(59,130,246,0.5)]' : ''}`}
               title={t.refreshAllLinks}
               aria-label={t.refreshAllLinks}
             >
@@ -139,7 +138,7 @@ const ChatAttachmentsModal: React.FC<ChatAttachmentsModalProps> = memo(({
           <button
             onClick={onClose}
             disabled={areButtonsDisabled}
-            className="text-text-secondary p-2 rounded-full hover:text-text-primary hover:bg-surface-active transition-all disabled:opacity-60"
+            className="text-gray-400 p-1.5 rounded-full hover:bg-white/10 hover:text-white transition-colors disabled:opacity-60"
             aria-label={t.close}
           >
             <CloseIcon className="w-6 h-6" />
@@ -148,9 +147,9 @@ const ChatAttachmentsModal: React.FC<ChatAttachmentsModalProps> = memo(({
 
         <div className={`flex-grow min-h-0 overflow-y-auto p-5 space-y-3 custom-scrollbar ${areButtonsDisabled ? 'pointer-events-none opacity-60' : ''}`}>
           {attachments.length === 0 ? (
-            <div className="text-center py-12 border-2 border-dashed border-border rounded-2xl">
-                <DocumentIcon className="w-12 h-12 text-text-secondary mx-auto mb-4 opacity-30" />
-                <p className="text-text-secondary italic">{t.noAttachments}</p>
+            <div className="text-center py-10 border-2 border-dashed border-gray-700 rounded-lg">
+                <DocumentIcon className="w-12 h-12 text-gray-600 mx-auto mb-3" />
+                <p className="text-gray-400 italic">{t.noAttachments}</p>
             </div>
           ) : (
             attachments.map(item => {
@@ -165,22 +164,22 @@ const ChatAttachmentsModal: React.FC<ChatAttachmentsModalProps> = memo(({
               }
 
               return (
-              <div key={item.attachment.id} className="relative p-3 rounded-r-xl rounded-l-md border border-border border-l-4 border-l-orange-500 bg-gradient-to-r from-orange-500/5 to-transparent flex items-center justify-between gap-4 group transition-all hover:bg-surface-hover">
+              <div key={item.attachment.id} className="relative p-3 rounded-r-xl rounded-l-md border border-white/10 border-l-4 border-l-orange-500 bg-gradient-to-r from-orange-500/5 to-transparent flex items-center justify-between gap-4 group transition-all hover:bg-white/5">
                 
                 {/* Left: Thumbnail & Info */}
                 <div className="flex items-center gap-4 min-w-0">
                   <div className="flex-shrink-0 shadow-lg">{getFileIcon(item, liveAttachment)}</div>
                   <div className="flex-grow min-w-0">
-                    <p className="font-bold text-text-primary truncate text-sm" title={liveAttachment.name}>{liveAttachment.name}</p>
-                    <div className="text-xs text-text-secondary truncate mt-1 opacity-70" title={item.messageContentSnippet}>
-                      <span className="opacity-70">{t.from}</span> <span className="italic">"{item.messageContentSnippet}"</span>
+                    <p className="font-semibold text-gray-200 truncate text-sm" title={liveAttachment.name}>{liveAttachment.name}</p>
+                    <div className="text-xs text-gray-400 truncate mt-0.5" title={item.messageContentSnippet}>
+                      <span className="opacity-70">{t.from}</span> <span className="italic text-gray-300">"{item.messageContentSnippet}"</span>
                     </div>
-                    <div className="text-[10px] text-text-secondary flex items-center gap-2 mt-2 uppercase tracking-widest font-bold">
-                      <span className="flex items-center gap-1 bg-black/20 px-2 py-0.5 rounded border border-border">
+                    <div className="text-[10px] text-gray-500 flex items-center gap-2 mt-1.5 uppercase tracking-wide font-medium">
+                      <span className="flex items-center gap-1 bg-black/20 px-1.5 py-0.5 rounded border border-white/5">
                         {getRoleIcon(item.messageRole)}
                         {item.messageRole}
                       </span>
-                      <span className="opacity-60">{new Date(item.messageTimestamp).toLocaleString()}</span>
+                      <span>{new Date(item.messageTimestamp).toLocaleString()}</span>
                     </div>
                   </div>
                 </div>
@@ -196,7 +195,7 @@ const ChatAttachmentsModal: React.FC<ChatAttachmentsModalProps> = memo(({
                   )}
                   <button 
                     onClick={() => onGoToMessage(item.messageId)}
-                    className="p-2 text-text-secondary hover:text-blue-300 bg-surface-active hover:bg-surface rounded-lg transition-colors border border-border"
+                    className="p-2 text-gray-400 hover:text-blue-300 bg-white/5 hover:bg-white/10 rounded-md transition-colors border border-white/5"
                     title={t.view}
                   >
                     <ArrowUturnLeftIcon className="w-4 h-4" />
@@ -208,8 +207,8 @@ const ChatAttachmentsModal: React.FC<ChatAttachmentsModalProps> = memo(({
         </div>
         
         {/* Footer */}
-        <div className="p-4 border-t border-border bg-surface-hover/50 flex justify-end">
-          <button onClick={onClose} disabled={areButtonsDisabled} className="px-6 py-2.5 text-sm font-bold bg-surface-hover text-text-secondary rounded-xl hover:bg-surface-active transition-colors disabled:opacity-60">{t.close}</button>
+        <div className="p-4 border-t border-[var(--aurora-border)] bg-[rgba(13,15,24,0.5)] flex justify-end">
+          <button onClick={onClose} disabled={areButtonsDisabled} className="px-6 py-2 text-sm font-medium bg-white/5 text-gray-200 rounded-md hover:bg-white/10 transition-colors disabled:opacity-60">{t.close}</button>
         </div>
       </div>
     </div>

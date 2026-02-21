@@ -2,8 +2,7 @@
 import React, { useState, useEffect, useCallback, memo, useRef } from 'react';
 import { useEditorUI } from '../../store/ui/useEditorUI.ts';
 import { ChatMessageRole, Attachment } from '../../types.ts';
-// Add PlusIcon to the import list from Icons.tsx
-import { CloseIcon, SparklesIcon, UserIcon, SaveDiskIcon, XCircleIcon, SubmitPlayIcon, ContinueArrowIcon, PaperClipIcon, DocumentIcon, PlusIcon } from '../common/Icons.tsx';
+import { CloseIcon, SparklesIcon, UserIcon, SaveDiskIcon, XCircleIcon, SubmitPlayIcon, ContinueArrowIcon, PaperClipIcon, DocumentIcon } from '../common/Icons.tsx';
 import useAutoResizeTextarea from '../../hooks/useAutoResizeTextarea.ts';
 import { useGeminiApiStore } from '../../store/useGeminiApiStore.ts'; 
 import { useFileHandler } from '../../hooks/useFileHandler.ts';
@@ -51,7 +50,6 @@ const EditMessagePanel: React.FC = memo(() => {
   const [areButtonsDisabled, setAreButtonsDisabled] = useState(true);
 
   const isUserMessage = editingMessageDetail?.role === ChatMessageRole.USER;
-  const inputClasses = "bg-input-bg border border-border text-text-primary rounded-input focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-text-secondary/50";
 
   useEffect(() => {
     if (isEditPanelOpen) {
@@ -127,81 +125,69 @@ const EditMessagePanel: React.FC = memo(() => {
   const panelTitle = editingMessageDetail.role === ChatMessageRole.USER ? t.editUserMessage : t.editAiResponse;
   const IconComponent = editingMessageDetail.role === ChatMessageRole.USER ? UserIcon : SparklesIcon;
 
-  const baseButtonClass = "px-4 py-2.5 text-sm font-bold rounded-xl transition-all flex items-center justify-center space-x-2 disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-black transform active:scale-95";
-  const cancelButtonClass = `${baseButtonClass} text-text-secondary bg-surface-hover hover:bg-surface-active border border-border focus:ring-gray-500`;
-  const saveLocallyButtonClass = `${baseButtonClass} text-white bg-blue-600/80 hover:bg-blue-500 hover:shadow-[0_0_12px_2px_rgba(59,130,246,0.4)] focus:ring-blue-500`;
-  const continuePrefixButtonClass = `${baseButtonClass} text-white bg-teal-600/80 hover:bg-teal-500 hover:shadow-[0_0_12px_2px_rgba(13,148,136,0.4)] focus:ring-teal-500`;
-  const saveSubmitButtonClass = `${baseButtonClass} text-white bg-green-600/80 hover:bg-green-500 hover:shadow-primary-glow focus:ring-green-500`;
+  const baseButtonClass = "px-4 py-2.5 text-sm font-medium rounded-md transition-shadow flex items-center justify-center space-x-2 disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-black";
+  const cancelButtonClass = `${baseButtonClass} text-gray-300 bg-white/5 hover:shadow-[0_0_12px_2px_rgba(255,255,255,0.2)] focus:ring-gray-500`;
+  const saveLocallyButtonClass = `${baseButtonClass} text-white bg-blue-600/80 hover:shadow-[0_0_12px_2px_rgba(59,130,246,0.6)] focus:ring-blue-500`;
+  const continuePrefixButtonClass = `${baseButtonClass} text-white bg-teal-600/80 hover:shadow-[0_0_12px_2px_rgba(13,148,136,0.6)] focus:ring-teal-500`;
+  const saveSubmitButtonClass = `${baseButtonClass} text-white bg-green-600/80 hover:shadow-[0_0_12px_2px_rgba(34,197,94,0.6)] focus:ring-green-500`;
 
   return (
-    <div className="fixed inset-0 bg-black/70 z-40 flex justify-center items-center p-4 backdrop-blur-md transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="edit-message-panel-title" onClick={handleCancelClick}>
+    <div className="fixed inset-0 bg-black/60 z-40 flex justify-center items-center p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="edit-message-panel-title" onClick={handleCancelClick}>
       <div 
-        className={`bg-surface border border-border p-5 sm:p-8 rounded-3xl shadow-aurora-lg w-full sm:max-w-2xl max-h-[90vh] flex flex-col relative overflow-hidden animate-modal-open ${isDragging ? 'ring-2 ring-primary bg-primary/5' : ''}`}
+        className={`aurora-panel p-5 sm:p-6 rounded-lg shadow-2xl w-full sm:max-w-2xl max-h-[90vh] flex flex-col text-gray-200 relative overflow-hidden transition-all ${isDragging ? 'ring-2 ring-[var(--aurora-accent-primary)] bg-black/40' : ''}`}
         onClick={(e) => e.stopPropagation()}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
       >
         {isDragging && (
-            <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm pointer-events-none transition-opacity">
-                <div className="text-white font-bold text-xl flex items-center animate-bounce">
-                    <DocumentIcon className="w-10 h-10 mr-4 text-primary" />
+            <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm pointer-events-none">
+                <div className="text-white font-bold text-lg flex items-center animate-bounce">
+                    <DocumentIcon className="w-8 h-8 mr-3 text-[var(--aurora-accent-primary)]" />
                     <span>Drop files to attach</span>
                 </div>
             </div>
         )}
 
-        <div className="flex justify-between items-center mb-6 flex-shrink-0">
+        <div className="flex justify-between items-center mb-4">
           <div className="flex items-center">
-            <IconComponent className="w-6 h-6 mr-3 text-text-secondary opacity-80" />
-            <h2 id="edit-message-panel-title" className="text-xl font-bold text-text-primary tracking-tight">{panelTitle}</h2>
+            <IconComponent className="w-5 h-5 sm:w-6 sm:h-6 mr-2 text-gray-400" />
+            <h2 id="edit-message-panel-title" className="text-lg sm:text-xl font-semibold text-gray-100">{panelTitle}</h2>
           </div>
-          <button onClick={handleCancelClick} disabled={areButtonsDisabled} className="text-text-secondary p-2 rounded-full disabled:opacity-60 transition-all hover:text-text-primary hover:bg-surface-active" aria-label={t.close}>
-            <CloseIcon className="w-6 h-6" />
+          <button onClick={handleCancelClick} disabled={areButtonsDisabled} className="text-gray-400 p-1 rounded-full disabled:opacity-60 transition-shadow hover:text-gray-100 hover:shadow-[0_0_10px_1px_rgba(255,255,255,0.2)]" aria-label={t.close}>
+            <CloseIcon className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
         </div>
+        <textarea ref={textareaRef} value={editedContent} onChange={(e) => setEditedContent(e.target.value)} onPaste={onPasteHandler} className="w-full flex-grow p-3 aurora-textarea resize-none hide-scrollbar text-sm sm:text-base leading-relaxed" placeholder={t.enterMessageContent} style={{ minHeight: '200px' }} disabled={isLoading && editingMessageDetail.role === ChatMessageRole.MODEL} aria-label="Message content editor" />
         
-        <div className="flex-grow min-h-0 flex flex-col gap-4">
-            <textarea 
-                ref={textareaRef} 
-                value={editedContent} 
-                onChange={(e) => setEditedContent(e.target.value)} 
-                onPaste={onPasteHandler} 
-                className={`w-full flex-grow p-4 ${inputClasses} resize-none custom-scrollbar text-sm sm:text-base leading-relaxed h-[300px] sm:h-auto`} 
-                placeholder={t.enterMessageContent} 
-                disabled={isLoading && editingMessageDetail.role === ChatMessageRole.MODEL} 
-                aria-label="Message content editor" 
-            />
-            
-            {/* Render Kept Attachments (Using reused AttachmentZone) */}
-            {keptAttachments.length > 0 && (
-                <div className="pt-2 border-t border-border">
-                    <p className="text-[10px] font-bold text-text-secondary uppercase tracking-widest mb-2 opacity-60">Existing Attachments</p>
-                    <AttachmentZone files={keptAttachments} onRemove={removeKeptAttachment} />
-                </div>
-            )}
-
-            {isUserMessage && (
-            <div className="pt-2 border-t border-border">
-                <div className="flex justify-between items-center mb-3">
-                    <p className="text-[10px] font-bold text-text-secondary uppercase tracking-widest opacity-60">{t.addNewAttachments}</p>
-                    <input type="file" multiple ref={fileInputRef} onChange={(e) => handleFileSelection(e.target.files)} className="hidden" />
-                    <button onClick={() => fileInputRef.current?.click()} disabled={areButtonsDisabled || isAnyFileStillProcessing} className="flex items-center px-3 py-1.5 text-xs font-bold text-blue-300 bg-blue-500/10 rounded-lg transition-all hover:bg-blue-500/20 border border-blue-500/20 disabled:opacity-50">
-                        <PlusIcon className="w-4 h-4 mr-1.5" /> {t.addFiles}
-                    </button>
-                </div>
-                
-                {/* Render New Attachments using the unified component */}
-                <AttachmentZone files={newAttachments} onRemove={removeNewAttachment} />
+        {/* Render Kept Attachments (Using reused AttachmentZone) */}
+        {keptAttachments.length > 0 && (
+            <div className="mt-3 pt-3 border-t border-[var(--aurora-border)]">
+                <p className="text-xs text-gray-400 mb-1.5">Existing Attachments</p>
+                <AttachmentZone files={keptAttachments} onRemove={removeKeptAttachment} />
             </div>
-            )}
-        </div>
+        )}
 
-        <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 flex-shrink-0">
+        {isUserMessage && (
+          <div className="mt-3 pt-3 border-t border-[var(--aurora-border)]">
+              <div className="flex justify-between items-center mb-2">
+                 <p className="text-xs text-gray-400">{t.addNewAttachments}</p>
+                 <input type="file" multiple ref={fileInputRef} onChange={(e) => handleFileSelection(e.target.files)} className="hidden" />
+                 <button onClick={() => fileInputRef.current?.click()} disabled={areButtonsDisabled || isAnyFileStillProcessing} className="flex items-center px-2 py-1 text-xs font-medium text-white bg-blue-600/50 rounded-md transition-shadow hover:shadow-[0_0_10px_1px_rgba(59,130,246,0.6)] disabled:opacity-50">
+                    <PaperClipIcon className="w-3.5 h-3.5 mr-1" /> {t.addFiles}
+                 </button>
+              </div>
+              
+              {/* Render New Attachments using the unified component */}
+              <AttachmentZone files={newAttachments} onRemove={removeNewAttachment} />
+          </div>
+        )}
+
+        <div className="mt-5 sm:mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
           <button onClick={handleCancelClick} className={cancelButtonClass} disabled={areButtonsDisabled} aria-label={t.cancel}><XCircleIcon className="w-4 h-4 mr-1.5" /> {t.cancel}</button>
           <button onClick={() => handleAction(EditMessagePanelAction.SAVE_LOCALLY)} className={saveLocallyButtonClass} disabled={areButtonsDisabled || isLoading || isAnyFileStillProcessing || (editedContent.trim() === editingMessageDetail.originalContent.trim() && newAttachments.length === 0 && keptAttachments.length === (editingMessageDetail.attachments?.length || 0))} aria-label={t.saveLocally}><SaveDiskIcon className="w-4 h-4 mr-1.5"/>{t.saveLocally}</button>
           <button onClick={() => handleAction(EditMessagePanelAction.CONTINUE_PREFIX)} className={continuePrefixButtonClass} disabled={areButtonsDisabled || isLoading || isAnyFileStillProcessing || editedContent.trim() === ''} aria-label={t.continuePrefix}>
-            {isLoading && editingMessageDetail.role === ChatMessageRole.MODEL ? (<div className="animate-spin h-4 w-4 mr-1.5 border-2 border-white/20 border-t-white rounded-full"></div>) : <ContinueArrowIcon className="w-4 h-4 mr-1.5"/>}
+            {isLoading && editingMessageDetail.role === ChatMessageRole.MODEL ? (<svg className="animate-spin h-4 w-4 mr-1.5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>) : <ContinueArrowIcon className="w-4 h-4 mr-1.5"/>}
             {isLoading && editingMessageDetail.role === ChatMessageRole.MODEL ? t.continuing : t.continuePrefix}
           </button>
           <button onClick={() => handleAction(EditMessagePanelAction.SAVE_AND_SUBMIT)} className={saveSubmitButtonClass} disabled={areButtonsDisabled || isLoading || isAnyFileStillProcessing || editedContent.trim() === ''} aria-label={t.saveAndSubmit}><SubmitPlayIcon className="w-4 h-4 mr-1.5"/>{t.saveAndSubmit}</button>

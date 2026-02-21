@@ -118,7 +118,7 @@ const ChatMessageList = memo(forwardRef<ChatMessageListHandles, ChatMessageListP
                         // Cleanup previous animation classes if present to reset
                         element.classList.remove(
                             'transition-all', 'duration-300', 'duration-[1500ms]', 'ease-out', 
-                            'scale-[1.02]', 'bg-primary/10', 'shadow-[0_0_20px_rgba(59,130,246,0.15)]', 
+                            'scale-[1.02]', 'bg-cyan-500/10', 'shadow-[0_0_20px_rgba(6,182,212,0.15)]', 
                             'z-10', 'relative'
                         );
                         
@@ -131,8 +131,8 @@ const ChatMessageList = memo(forwardRef<ChatMessageListHandles, ChatMessageListP
                             'duration-300', 
                             'ease-out',
                             'scale-[1.02]', 
-                            'bg-primary/10', 
-                            'shadow-[0_0_20px_rgba(59,130,246,0.15)]',
+                            'bg-cyan-500/10', 
+                            'shadow-[0_0_20px_rgba(6,182,212,0.15)]',
                             'z-10', 
                             'relative'
                         );
@@ -144,7 +144,7 @@ const ChatMessageList = memo(forwardRef<ChatMessageListHandles, ChatMessageListP
                             element.classList.add('duration-[1500ms]');
                             
                             // Remove transform/highlight properties to trigger the transition back to normal
-                            element.classList.remove('scale-[1.02]', 'bg-primary/10', 'shadow-[0_0_20px_rgba(59,130,246,0.15)]');
+                            element.classList.remove('scale-[1.02]', 'bg-cyan-500/10', 'shadow-[0_0_20px_rgba(6,182,212,0.15)]');
                             
                             // Final cleanup after fade completes
                             setTimeout(() => {
@@ -169,7 +169,7 @@ const ChatMessageList = memo(forwardRef<ChatMessageListHandles, ChatMessageListP
             <div className={`sticky top-0 w-full flex justify-end px-1 z-50 pointer-events-none transition-opacity duration-300 -mb-10 ${showScrollTop ? 'opacity-100' : 'opacity-0'}`}>
                 <button
                     onClick={scrollToTop}
-                    className="p-1.5 rounded-full bg-surface/80 text-text-secondary hover:text-text-primary hover:bg-surface backdrop-blur-md border border-border shadow-lg pointer-events-auto transform translate-y-1"
+                    className="p-1.5 rounded-full bg-black/60 text-gray-400 hover:text-white hover:bg-black/80 backdrop-blur-md border border-white/10 shadow-lg pointer-events-auto transform translate-y-1"
                     title="Scroll to Top"
                 >
                     <ChevronDoubleUpIcon className="w-4 h-4" />
@@ -205,14 +205,14 @@ const ChatMessageList = memo(forwardRef<ChatMessageListHandles, ChatMessageListP
                             );
                         })}
                     </div>
-                ) : ( <div className="text-center text-text-secondary italic mt-10">{isCharacterMode && characters.length === 0 ? "Add some characters and start the scene!" : (isCharacterMode ? "Select a character to speak." : t.noChats)}</div>)
-            ) : ( <div className="text-center text-text-secondary italic mt-10">{t.noChats}</div>)}
+                ) : ( <div className="text-center text-[var(--aurora-text-secondary)] italic mt-10">{isCharacterMode && characters.length === 0 ? "Add some characters and start the scene!" : (isCharacterMode ? "Select a character to speak." : t.noChats)}</div>)
+            ) : ( <div className="text-center text-[var(--aurora-text-secondary)] italic mt-10">{t.noChats}</div>)}
 
             {/* Bottom Scroll Button - Stick to absolute bottom edge */}
             <div className={`sticky bottom-0 w-full flex justify-end px-1 z-50 pointer-events-none transition-opacity duration-300 -mt-10 ${showScrollBottom ? 'opacity-100' : 'opacity-0'}`}>
                 <button
                     onClick={scrollToBottom}
-                    className="p-1.5 rounded-full bg-primary/90 text-white hover:bg-primary backdrop-blur-md border border-white/10 shadow-lg pointer-events-auto transform -translate-y-1"
+                    className="p-1.5 rounded-full bg-[var(--aurora-accent-primary)]/90 text-white hover:bg-[var(--aurora-accent-primary)] backdrop-blur-md border border-white/10 shadow-lg pointer-events-auto transform -translate-y-1"
                     title="Scroll to Bottom"
                 >
                     <ChevronDoubleDownIcon className="w-4 h-4" />

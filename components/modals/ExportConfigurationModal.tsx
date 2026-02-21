@@ -26,15 +26,15 @@ const ToggleOption: React.FC<{
           id={id}
           name={id}
           type="checkbox"
-          className={`focus:ring-2 h-4 w-4 border-border rounded bg-input-bg disabled:cursor-not-allowed ${accentColorClass.replace('text-', 'text-').replace('focus:ring-', 'focus:ring-')}`} 
+          className={`focus:ring-2 h-4 w-4 border-gray-500 rounded bg-black/30 disabled:cursor-not-allowed ${accentColorClass.replace('text-', 'text-').replace('focus:ring-', 'focus:ring-')}`} 
           checked={checked}
           onChange={(e) => !disabled && onChange(id, e.target.checked)}
           disabled={disabled}
         />
       </div>
       <div className="ltr:ml-3 rtl:mr-3 text-sm">
-        <label htmlFor={id} className={`font-medium cursor-pointer ${disabled ? 'text-text-secondary' : 'text-text-primary'}`}>{label}</label>
-        {description && <p className={`text-xs ${disabled ? 'text-text-secondary opacity-50' : 'text-text-secondary'} mt-0.5`}>{description}</p>}
+        <label htmlFor={id} className={`font-medium cursor-pointer ${disabled ? 'text-gray-500' : 'text-gray-200'}`}>{label}</label>
+        {description && <p className={`text-xs ${disabled ? 'text-gray-500' : 'text-gray-400'} mt-0.5`}>{description}</p>}
         {warning && <p className="text-xs text-yellow-400 mt-0.5 bg-yellow-900/20 p-1 rounded inline-block">{warning}</p>}
       </div>
     </div>
@@ -135,16 +135,16 @@ const ExportConfigurationModal: React.FC = memo(() => {
         aria-labelledby="export-config-modal-title"
         onClick={closeExportConfigurationModal}
     >
-      <div className="bg-surface border border-border backdrop-blur-xl p-5 sm:p-6 rounded-lg shadow-2xl w-full sm:max-w-3xl max-h-[95vh] grid grid-rows-[auto_1fr_auto] text-text-primary" onClick={(e) => e.stopPropagation()}>
+      <div className="aurora-panel p-5 sm:p-6 rounded-lg shadow-2xl w-full sm:max-w-3xl max-h-[95vh] grid grid-rows-[auto_1fr_auto] text-gray-200" onClick={(e) => e.stopPropagation()}>
         <div className="flex justify-between items-center mb-4">
-          <h2 id="export-config-modal-title" className="text-xl font-semibold text-text-primary flex items-center">
+          <h2 id="export-config-modal-title" className="text-xl font-semibold text-gray-100 flex items-center">
             <ExportBoxIcon className="w-6 h-6 mr-3 text-amber-400" />
             {t.exportTitle}
           </h2>
           <button
             onClick={closeExportConfigurationModal}
             disabled={areButtonsDisabled}
-            className="text-text-secondary p-1 rounded-full transition-shadow hover:text-text-primary hover:shadow-[0_0_10px_1px_rgba(255,255,255,0.2)] disabled:opacity-60"
+            className="text-gray-400 p-1 rounded-full transition-shadow hover:text-gray-100 hover:shadow-[0_0_10px_1px_rgba(255,255,255,0.2)] disabled:opacity-60"
             aria-label={t.close}
           >
             <CloseIcon className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -153,14 +153,14 @@ const ExportConfigurationModal: React.FC = memo(() => {
 
         <fieldset disabled={areButtonsDisabled} className="overflow-y-auto pr-1 sm:pr-2 space-y-4 min-h-0 custom-scrollbar">
           {/* Chat Selection Card - Amber */}
-          <div className="relative p-4 rounded-r-xl rounded-l-md border border-border border-l-4 border-l-amber-500 bg-gradient-to-r from-amber-500/5 to-transparent">
+          <div className="relative p-4 rounded-r-xl rounded-l-md border border-white/10 border-l-4 border-l-amber-500 bg-gradient-to-r from-amber-500/5 to-transparent">
             <div className="flex items-center justify-between mb-3">
                 <h4 className="text-sm font-bold text-amber-400 uppercase tracking-wider flex items-center">
                     <DocumentDuplicateIcon className="w-4 h-4 mr-2" /> {t.selectChatsToExport}
                 </h4>
                 <div className="space-x-2">
                     <button onClick={handleSelectAllChats} className="text-[10px] bg-amber-500/10 text-amber-300 px-2 py-1 rounded hover:bg-amber-500/20 disabled:opacity-50" disabled={filteredSessions.length === 0}>{t.selectAll}</button>
-                    <button onClick={handleDeselectAllChats} className="text-[10px] bg-surface-hover text-text-secondary px-2 py-1 rounded hover:bg-surface disabled:opacity-50" disabled={selectedChatIds.length === 0}>{t.deselectAll}</button>
+                    <button onClick={handleDeselectAllChats} className="text-[10px] bg-white/5 text-gray-400 px-2 py-1 rounded hover:bg-white/10 disabled:opacity-50" disabled={selectedChatIds.length === 0}>{t.deselectAll}</button>
                 </div>
             </div>
             
@@ -169,38 +169,38 @@ const ExportConfigurationModal: React.FC = memo(() => {
                 <input
                   type="text"
                   placeholder="Search chats..."
-                  className="w-full p-2 bg-input-bg border border-border text-text-primary rounded-input focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-text-secondary/50 mb-2 text-sm border-amber-500/30 focus:border-amber-500"
+                  className="w-full p-2 aurora-input mb-2 text-sm border-amber-500/30 focus:border-amber-500"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />
-                <div className="max-h-40 overflow-y-auto border border-border rounded-md p-1 space-y-1 bg-surface-hover/50 custom-scrollbar">
+                <div className="max-h-40 overflow-y-auto border border-[var(--aurora-border)] rounded-md p-1 space-y-1 bg-black/20 custom-scrollbar">
                   {filteredSessions.map(session => (
-                    <div key={session.id} className={`flex items-center p-1.5 rounded-md cursor-pointer transition-colors ${selectedChatIds.includes(session.id) ? 'bg-amber-500/10' : 'hover:bg-surface'}`} onClick={() => handleChatSelectionChange(session.id)}>
+                    <div key={session.id} className={`flex items-center p-1.5 rounded-md cursor-pointer transition-colors ${selectedChatIds.includes(session.id) ? 'bg-amber-500/10' : 'hover:bg-white/5'}`} onClick={() => handleChatSelectionChange(session.id)}>
                       <input
                         type="checkbox"
                         checked={selectedChatIds.includes(session.id)}
                         readOnly
-                        className="h-4 w-4 text-amber-500 bg-input-bg border-border rounded focus:ring-amber-500 focus:ring-offset-black"
+                        className="h-4 w-4 text-amber-500 bg-black/30 border-white/20 rounded focus:ring-amber-500 focus:ring-offset-black"
                       />
-                      <label className="ltr:ml-2 rtl:mr-2 text-sm text-text-primary truncate cursor-pointer flex items-center flex-grow">
+                      <label className="ltr:ml-2 rtl:mr-2 text-sm text-gray-300 truncate cursor-pointer flex items-center flex-grow">
                         {session.isCharacterModeActive && <UsersIcon className="w-3.5 h-3.5 ltr:mr-1.5 rtl:ml-1.5 text-purple-400 flex-shrink-0"/>}
                         {session.title}
                       </label>
                     </div>
                   ))}
-                  {filteredSessions.length === 0 && <p className="text-sm text-text-secondary italic text-center py-2">No chats match.</p>}
+                  {filteredSessions.length === 0 && <p className="text-sm text-gray-500 italic text-center py-2">No chats match.</p>}
                 </div>
-                <p className="text-xs text-text-secondary mt-2 text-right">{selectedChatIds.length} of {filteredSessions.length} chat(s) selected.</p>
+                <p className="text-xs text-gray-400 mt-2 text-right">{selectedChatIds.length} of {filteredSessions.length} chat(s) selected.</p>
               </>
             ) : (
-              <p className="text-sm text-text-secondary italic">{t.noChats}</p>
+              <p className="text-sm text-gray-500 italic">{t.noChats}</p>
             )}
           </div>
 
           {/* Config Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Core Data Card - Blue */}
-              <div className="relative p-4 rounded-r-xl rounded-l-md border border-border border-l-4 border-l-blue-500 bg-gradient-to-r from-blue-500/5 to-transparent">
+              <div className="relative p-4 rounded-r-xl rounded-l-md border border-white/10 border-l-4 border-l-blue-500 bg-gradient-to-r from-blue-500/5 to-transparent">
                 <h4 className="text-sm font-bold text-blue-400 uppercase tracking-wider mb-3 flex items-center">
                     <ServerIcon className="w-4 h-4 mr-2" /> {t.dataInclusionPref}
                 </h4>
@@ -216,7 +216,7 @@ const ExportConfigurationModal: React.FC = memo(() => {
 
               {/* Settings & Tech Card - Purple/Red */}
               <div className="space-y-4">
-                  <div className="relative p-4 rounded-r-xl rounded-l-md border border-border border-l-4 border-l-purple-500 bg-gradient-to-r from-purple-500/5 to-transparent">
+                  <div className="relative p-4 rounded-r-xl rounded-l-md border border-white/10 border-l-4 border-l-purple-500 bg-gradient-to-r from-purple-500/5 to-transparent">
                     <h4 className="text-sm font-bold text-purple-400 uppercase tracking-wider mb-3 flex items-center">
                         <CogIcon className="w-4 h-4 mr-2" /> Settings & Chars
                     </h4>
@@ -227,7 +227,7 @@ const ExportConfigurationModal: React.FC = memo(() => {
                     </div>
                   </div>
 
-                  <div className="relative p-4 rounded-r-xl rounded-l-md border border-border border-l-4 border-l-red-500 bg-gradient-to-r from-red-500/5 to-transparent">
+                  <div className="relative p-4 rounded-r-xl rounded-l-md border border-white/10 border-l-4 border-l-red-500 bg-gradient-to-r from-red-500/5 to-transparent">
                     <h4 className="text-sm font-bold text-red-400 uppercase tracking-wider mb-3 flex items-center">
                         <KeyIcon className="w-4 h-4 mr-2" /> Tech & Creds
                     </h4>
@@ -238,7 +238,7 @@ const ExportConfigurationModal: React.FC = memo(() => {
                   </div>
                   
                   {/* New: Portable Python Env */}
-                  <div className="relative p-4 rounded-r-xl rounded-l-md border border-border border-l-4 border-l-cyan-500 bg-gradient-to-r from-cyan-500/5 to-transparent">
+                  <div className="relative p-4 rounded-r-xl rounded-l-md border border-white/10 border-l-4 border-l-cyan-500 bg-gradient-to-r from-cyan-500/5 to-transparent">
                     <h4 className="text-sm font-bold text-cyan-400 uppercase tracking-wider mb-3 flex items-center">
                         <ArrowPathIcon className="w-4 h-4 mr-2" /> Portable Environment
                     </h4>
@@ -258,13 +258,13 @@ const ExportConfigurationModal: React.FC = memo(() => {
           </div>
         </fieldset>
 
-        <div className="mt-6 flex flex-col sm:flex-row justify-between items-center pt-4 border-t border-border space-y-3 sm:space-y-0">
+        <div className="mt-6 flex flex-col sm:flex-row justify-between items-center pt-4 border-t border-[var(--aurora-border)] space-y-3 sm:space-y-0">
           <div className="flex gap-2 w-full sm:w-auto">
              <button onClick={handleResetConfigDefaults} disabled={areButtonsDisabled} type="button" className="px-3 py-2 text-xs font-medium text-blue-400 transition-all hover:text-blue-300 hover:drop-shadow-[0_0_3px_rgba(147,197,253,0.8)] flex items-center sm:w-auto w-full justify-center disabled:opacity-60"><ArrowPathIcon className="w-3.5 h-3.5 ltr:mr-1.5 rtl:ml-1.5" /> {t.resetDefaults}</button>
              <button onClick={handleInitiateTrainingExport} disabled={areButtonsDisabled || selectedChatIds.length === 0} type="button" className="px-3 py-2 text-xs font-medium text-purple-400 bg-purple-500/10 border border-purple-500/20 rounded-md transition-all hover:text-purple-200 hover:bg-purple-500/20 flex items-center sm:w-auto w-full justify-center disabled:opacity-60"><BrainIcon className="w-3.5 h-3.5 ltr:mr-1.5 rtl:ml-1.5" /> {t.exportTrainingData}</button>
           </div>
           <div className="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-3 sm:rtl:space-x-reverse w-full sm:w-auto">
-            <button onClick={closeExportConfigurationModal} disabled={areButtonsDisabled} type="button" className="px-4 py-2.5 text-sm font-medium text-text-secondary bg-surface-hover rounded-md transition-shadow hover:bg-surface w-full sm:w-auto disabled:opacity-60">{t.cancel}</button>
+            <button onClick={closeExportConfigurationModal} disabled={areButtonsDisabled} type="button" className="px-4 py-2.5 text-sm font-medium text-gray-300 bg-white/5 rounded-md transition-shadow hover:shadow-[0_0_12px_2px_rgba(255,255,255,0.2)] w-full sm:w-auto disabled:opacity-60">{t.cancel}</button>
             <button onClick={handleSaveCurrentConfig} disabled={areButtonsDisabled} type="button" className="px-4 py-2.5 text-sm font-medium text-white bg-green-600/80 rounded-md transition-shadow hover:shadow-[0_0_12px_2px_rgba(34,197,94,0.6)] flex items-center justify-center w-full sm:w-auto disabled:opacity-60"><CheckIcon className="w-4 h-4 ltr:mr-1.5 rtl:ml-1.5" /> {t.save}</button>
             <button onClick={handleInitiateExport} type="button" disabled={areButtonsDisabled || selectedChatIds.length === 0 || isExporting} className="px-4 py-2.5 text-sm font-medium text-white bg-amber-600/90 rounded-md transition-shadow hover:shadow-[0_0_12px_2px_rgba(245,158,11,0.6)] flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed w-full sm:w-auto"><ExportBoxIcon className="w-4 h-4 ltr:mr-1.5 rtl:ml-1.5" /> {exportButtonText}</button>
           </div>
